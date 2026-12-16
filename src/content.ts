@@ -1,4 +1,8 @@
 import bookClubShot from './assets/img/case-studies/book-club/home-desktop.webp'
+import showCatsShot from './assets/img/projects/show-cats.webp'
+import rescapeCover from './assets/img/projects/rescape-ai.webp'
+import medexShot from './assets/img/projects/medex-league.webp'
+import hueGlueCover from './assets/img/projects/hue-glue.webp'
 
 /*
  * All copy for the home page, plus the project list the case studies reuse.
@@ -27,6 +31,8 @@ export interface ProjectImage {
     alt: string
     width: number
     height: number
+    /** Which part stays in view when the card crops it (CSS object-position); top left by default */
+    focus?: string
 }
 
 export interface Project {
@@ -35,7 +41,7 @@ export interface Project {
     url?: string
     /** First half of the kicker: 'Client', 'Own product' */
     kind?: string
-    /** Second half of the kicker: what was made ('website and flyer', 'game') */
+    /** Second half of the kicker: the role or the platform ('UX', 'WordPress', 'game') */
     role?: string
     /** One line: what it is */
     descr?: string
@@ -64,6 +70,8 @@ export interface SectionMeta {
 export interface Offer {
     title: string
     descr: string
+    /** Projects above that show this kind of work */
+    examples?: string[]
 }
 
 export interface Skill {
@@ -102,8 +110,8 @@ export const projects: Project[] = [
         url: '/projects/book-club/',
         kind: 'Own product',
         role: 'solo, end to end',
-        descr: 'Full-stack platform for a reading club: library, voting, stats and a Telegram bot. Built alone with AI coding agents: I wrote the specs, reviewed every change and kept the tests green.',
-        stack: ['React', 'FastAPI', 'PostgreSQL', 'Telegram Bot API', 'Claude Code'],
+        descr: 'Case study: a Telegram bot and a web app that run a reading club from nomination to discussion.',
+        stack: ['React', 'FastAPI', 'PostgreSQL', 'Telegram Bot API'],
         image: {
             src: bookClubShot,
             alt: 'Book Club home page: club stats, the current book styled as a library card, recently read books',
@@ -117,20 +125,46 @@ export const projects: Project[] = [
         title: 'Show Cats',
         url: 'https://showcats.hr/',
         kind: 'Client',
+        role: 'WordPress',
         descr: 'Website for a Croatian show-dance group.',
+        outcome: 'They now edit and fill it themselves, without a developer: content goes in through WordPress, with a template ready for every page they need.',
         stack: ['WordPress', 'Hostinger'],
+        image: {
+            src: showCatsShot,
+            alt: 'Show Cats home page: four dancers in white feathered costumes around the group\'s logo',
+            width: 1200,
+            height: 758,
+        },
         placement: 'card',
     },
     {
-        // Hidden until the brief has a url and a description
         title: 'Rescape AI',
+        url: 'https://rescapeai.com/',
+        kind: 'Client',
+        role: 'UX',
+        descr: 'UX improvements to the Crop and Mask menus of an AI service that redesigns outdoor spaces, on mobile and desktop.',
+        stack: ['Figma'],
+        image: {
+            src: rescapeCover,
+            alt: 'Rescape AI logo with the title UX Improvement',
+            width: 1178,
+            height: 657,
+        },
         placement: 'card',
     },
     {
         title: 'Medex League',
         url: 'https://medexleague.com/',
         kind: 'Client',
+        role: 'Tilda',
+        descr: 'Lead-generation landing page for a skill-based competition platform for doctors, designed and built on Tilda.',
         stack: ['Tilda'],
+        image: {
+            src: medexShot,
+            alt: 'Medex League landing page: Skill based competition platform for doctors, with a Join the Contest button',
+            width: 1200,
+            height: 711,
+        },
         placement: 'card',
     },
     {
@@ -140,6 +174,13 @@ export const projects: Project[] = [
         role: 'game',
         descr: 'Color puzzle with perceptually even Oklab gradients and keyboard drag-and-drop.',
         stack: ['TypeScript', 'React', 'Vitest', 'Claude Code'],
+        image: {
+            src: hueGlueCover,
+            alt: 'Hue Glue Game cover: four colour squares and the line Rearrange the cells, restore the gradient',
+            width: 1200,
+            height: 630,
+            focus: 'center',
+        },
         placement: 'card',
     },
     {
@@ -152,7 +193,7 @@ export const projects: Project[] = [
     {
         title: 'Keyboard Tester',
         url: 'https://narangi-design.github.io/keyboard-tester/',
-        descr: 'Web application to test your desktop keyboard. For now only for Windows',
+        descr: 'Web application to test your Win desktop keyboard.',
         stack: ['TypeScript', 'React', 'CSS', 'Jest'],
         placement: 'list',
     },
@@ -188,11 +229,29 @@ export const sections = {
 export const otherProjectsTitle = 'Other projects'
 
 export const offers: Offer[] = [
-    { title: 'Landing page', descr: 'Structure, copy layout, design and build, ready to be found.' },
-    { title: 'WordPress website', descr: 'A custom theme you can edit yourself, hosted and deployed.' },
-    { title: 'Telegram bot or mini app', descr: 'Bookings, votes, catalogues — where your people already are.' },
-    { title: 'Website audit', descr: 'UX, accessibility, speed and SEO, as a prioritised list of fixes.' },
+    {
+        title: 'Landing page or website',
+        descr: 'A landing page that brings in leads, or an information site you fill in yourself.',
+        examples: ['Medex League', 'Show Cats'],
+    },
+    {
+        title: 'Web app for your data',
+        descr: 'A clear interface to your own database: find, add and edit what you keep there.',
+        examples: ['Book Club'],
+    },
+    {
+        title: 'Telegram bot or mini app',
+        descr: 'Bots and web apps inside Telegram, where your people already are.',
+        examples: ['Book Club'],
+    },
+    {
+        title: 'Website audit & accessibility',
+        descr: 'UX, speed and SEO checked, and the fixes that make your site accessible.',
+    },
 ]
+
+/** One line under the offers: the tools */
+export const offersNote = 'On code or no-code / low-code: WordPress, Webflow, Tilda, Wix — whatever fits the project.'
 
 export const about: About = {
     statement: "I've worked on every side of a web project — SEO, project management, UX, code.",
@@ -207,7 +266,7 @@ export const about: About = {
         "I work with AI coding agents the way I used to work with dev teams: I write the spec, split the work, review every change, and tests catch what slips through. That's how one person can carry a project from idea to launch. The decisions — what to build and why — stay mine.",
     facts: [
         { label: 'Code', value: 'React, TypeScript, HTML, CSS, Tailwind · FastAPI, PostgreSQL, Docker' },
-        { label: 'Design and builders', value: 'Figma · WordPress, Wix, Tilda, Framer' },
+        { label: 'Design and builders', value: 'Figma · WordPress, Webflow, Wix, Tilda, Framer' },
         { label: 'Workflow', value: 'Claude Code · written specs before code · review of every change' },
         { label: 'Quality', value: 'WCAG 2.2, ARIA · tests and type checks in CI (GitHub Actions)' },
         { label: 'Languages', value: 'English, Russian, Dutch (A2)' },

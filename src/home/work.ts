@@ -12,6 +12,7 @@ function createImage(image: ProjectImage): HTMLElement {
     img.height = image.height
     img.loading = 'lazy'
     img.decoding = 'async'
+    if (image.focus) img.style.objectPosition = image.focus
     return img
 }
 

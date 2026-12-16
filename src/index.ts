@@ -4,7 +4,7 @@ import { createWorkWithMeSection } from './home/work-with-me'
 import { createAboutSection } from './home/about'
 import { createContactCta } from './home/contact'
 import { observeSections } from './shared/section-observer'
-import { about, contactCta, offers, otherProjectsTitle, profile, sections, shownProjects } from './content'
+import { about, contactCta, offers, offersNote, otherProjectsTitle, profile, sections, shownProjects } from './content'
 import './home/home.css'
 
 window.addEventListener('DOMContentLoaded', () => {
@@ -18,7 +18,7 @@ window.addEventListener('DOMContentLoaded', () => {
             otherTitle: otherProjectsTitle,
             other: shownProjects('list'),
         }),
-        createWorkWithMeSection(sections.workWithMe, offers),
+        createWorkWithMeSection(sections.workWithMe, offers, offersNote),
         createAboutSection(sections.about, about),
         createContactCta(profile, contactCta.title, contactCta.buttonPrefix)
     )

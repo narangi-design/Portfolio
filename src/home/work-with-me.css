@@ -27,6 +27,19 @@
   color: var(--color-text-body);
 }
 
+.offer_examples {
+  font-size: var(--text-caption);
+  line-height: 1.5;
+  color: var(--color-text-meta);
+}
+
+.offers_note {
+  max-width: 45rem;
+  font-size: 1.0625rem;
+  line-height: 1.6;
+  color: var(--color-text-body);
+}
+
 @media (max-width: 64rem) {
   .offers {
     grid-template-columns: minmax(0, 1fr);
