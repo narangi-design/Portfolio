@@ -1,0 +1,182 @@
+.work-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.75rem;
+}
+
+@media (max-width: 64rem) {
+  .work-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+.project-card {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  padding: 1.25rem;
+  border-radius: 6px;
+  background-color: var(--color-surface);
+  color: var(--color-text-primary);
+  transition:
+    background-color var(--transition-base),
+    transform var(--transition-base);
+}
+
+.project-card:hover {
+  background-color: color-mix(in srgb, var(--color-surface), var(--color-surface-alt));
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .project-card:hover {
+    transform: translateY(-0.125rem);
+  }
+}
+
+.project-card:focus-visible {
+  outline: var(--interactive-focus-outline);
+  outline-offset: var(--focus-outline-offset);
+}
+
+.project-card_image {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 10;
+  object-fit: cover;
+  object-position: top left;
+  border-radius: var(--radius-xs);
+  background-color: var(--color-8);
+}
+
+.project-card_body {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.project-card_kicker {
+  font-size: 0.8125rem;
+  letter-spacing: 0.08em;
+  line-height: 1.4;
+  text-transform: uppercase;
+  color: var(--interactive-default);
+}
+
+.project-card_title {
+  font-size: 1.5rem;
+  font-weight: var(--font-weight-semibold);
+  line-height: 1.2;
+  transition: color var(--transition-fast);
+}
+
+.project-card:hover .project-card_title {
+  color: var(--interactive-hover);
+}
+
+.project-card_descr {
+  font-size: 0.9375rem;
+  line-height: 1.55;
+  color: var(--color-text-body);
+}
+
+.project-card_stack {
+  font-size: var(--text-caption);
+  line-height: 1.5;
+  color: var(--color-text-meta);
+}
+
+.project-card_cta {
+  margin-top: auto;
+  font-size: 0.9375rem;
+  font-weight: var(--font-weight-medium);
+  color: var(--interactive-default);
+}
+
+/* The wide card: screenshot on the left, text on the right; stacks when there's no room */
+.project-card--featured {
+  grid-column: 1 / -1;
+  flex-direction: row;
+  flex-wrap: wrap;
+  gap: 1.75rem;
+  padding: 1.5rem;
+}
+
+.project-card--featured .project-card_image {
+  flex: 1 1 23.75rem;
+  width: auto;
+  min-width: 0;
+}
+
+.project-card--featured .project-card_body {
+  flex: 1 1 17.5rem;
+}
+
+.project-card--featured .project-card_title {
+  font-size: 1.875rem;
+}
+
+.project-card--featured .project-card_descr {
+  font-size: 1rem;
+}
+
+.work-other {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  margin-top: var(--space-s);
+}
+
+@media (max-width: 48rem) {
+  .work-grid {
+    gap: 1.25rem;
+  }
+
+  .project-card,
+  .project-card--featured {
+    gap: 0.625rem;
+    padding: var(--space-s);
+  }
+
+  .project-card--featured {
+    flex-direction: column;
+  }
+
+  .project-card--featured .project-card_image {
+    flex: none;
+    width: 100%;
+  }
+
+  .project-card--featured .project-card_body {
+    flex: none;
+  }
+
+  .project-card_body {
+    gap: 0.625rem;
+  }
+
+  .project-card_kicker {
+    font-size: 0.75rem;
+  }
+
+  .project-card_title {
+    font-size: 1.375rem;
+  }
+
+  .project-card--featured .project-card_title {
+    font-size: 1.5rem;
+  }
+
+  .project-card--featured .project-card_descr {
+    font-size: 0.9375rem;
+  }
+
+  .project-card_stack {
+    font-size: 0.8125rem;
+  }
+
+  .work-other {
+    gap: var(--space-xxs);
+    margin-top: 0.75rem;
+  }
+}

@@ -12,6 +12,9 @@
   --color-8: #394857;
   --color-9: #2f3c49;
   --color-10: #26313c;
+  --color-sidebar: #1f2831;
+  /* Meta text and labels: passes AA on cards and image placeholders, unlike --color-3 */
+  --color-meta: #a9b7c4;
 
   /* Brand colors */
 
@@ -31,6 +34,7 @@
 
   --font-weight-regular: 400;
   --font-weight-medium: 500;
+  --font-weight-semibold: 600;
   --font-weight-bold: 900;
 
   /* Scales with both viewport width and height so the hero stays compact on short screens */
@@ -99,6 +103,12 @@
   --color-text-secondary: var(--color-3);
   --color-text-inverse: var(--color-10);
 
+  /* Home page: sidebar, body copy, labels, thin rules */
+  --color-background-sidebar: var(--color-sidebar);
+  --color-text-body: var(--color-2);
+  --color-text-meta: var(--color-meta);
+  --color-divider: var(--color-7);
+
   --focus-outline-color: var(--color-primary);
 }
 
@@ -129,6 +139,14 @@
   --mobile-bar-height: 4rem;
   --mobile-section-nav-height: 2.75rem;
   --layout-padding: var(--space-l);
+
+  /* Home page: profile sidebar and content column */
+  --sidebar-width: clamp(15rem, 24vw, 21.25rem);
+  --sidebar-padding: clamp(1.5rem, 3.4vw, 3rem);
+  --content-padding-x: clamp(1.5rem, 4.4vw, 4rem);
+  --content-padding-top: 3.5rem;
+  --section-space: clamp(4.5rem, 8.4vw, 7.5rem);
+  --tabs-height: 3rem;
 }
 
 /* Interactive tokens */

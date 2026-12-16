@@ -13,8 +13,11 @@
 }
 
 .case-page main {
-  scroll-behavior: smooth;
-  /* Absolutely placed bits (visually hidden text) stay inside the scroller, not stretch the page */
+  display: flex;
+  flex-direction: column;
+  padding: var(--layout-padding);
+  padding-left: calc(var(--space-l) + var(--space-s));
+  /* Absolutely placed bits (visually hidden text) stay inside the content, not stretch the page */
   position: relative;
 }
 
@@ -49,15 +52,10 @@
   border-top: var(--border-width-s) solid var(--color-surface-elevated);
 }
 
-.case-more .snippet-grid {
-  grid-template-columns: repeat(auto-fit, minmax(min(16rem, 100%), 1fr));
-  padding-top: 0;
-}
-
-/* Phones: the page scrolls under the top bar plus the section row */
+/* Phones: anchors land below the sticky top bar plus the section row */
 @media (max-width: 48rem) {
   .case-page main {
-    margin-top: calc(var(--mobile-bar-height) + var(--mobile-section-nav-height));
+    padding: var(--layout-padding);
   }
 
   .case-section {
@@ -153,6 +151,23 @@
   color: var(--color-text-secondary);
 }
 
+.tech-labels {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-xs);
+  margin-top: var(--space-s);
+}
+
+.tech-label {
+  display: inline-block;
+  padding: var(--space-xxs) var(--space-xs);
+  border-radius: var(--radius-xs);
+  background-color: var(--color-surface-elevated);
+  font-size: var(--text-caption);
+  font-weight: var(--font-weight-medium);
+  color: var(--color-text-primary);
+}
+
 .case-tags {
   margin-top: 0;
   padding: 0;
@@ -243,6 +258,9 @@
   --color-text-primary: #e6ece9;
   --color-text-secondary: #a3b8b2;
   --color-text-inverse: #1c2b29;
+  --color-text-body: #c5d3cf;
+  --color-text-meta: var(--color-text-secondary);
+  --color-divider: var(--color-surface-elevated);
 
   --interactive-default: #e9c46a;
   --interactive-hover: #f4dca2;
@@ -310,11 +328,6 @@
   50% {
     opacity: 0;
   }
-}
-
-/* Whatever a snapshot fails to cover shows the site's background, never a white flash */
-html:has(.case-page) {
-  background-color: var(--color-background);
 }
 
 @media (prefers-reduced-motion: reduce) {

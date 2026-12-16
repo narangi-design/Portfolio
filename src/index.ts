@@ -1,60 +1,38 @@
-import insertHeader from './header'
-import insertHeroSection from './hero'
-import createInfoSection from './info-section'
-import createSnippetsSection from './project-snippets'
-import { heroData, sections, type PageSection } from './content'
+import { createProfileSidebar } from './header'
+import { createWorkSection } from './home/work'
+import { createWorkWithMeSection } from './home/work-with-me'
+import { createAboutSection } from './home/about'
+import { createContactCta } from './home/contact'
 import { observeSections } from './shared/section-observer'
-
-function createSectionContent(section: PageSection): HTMLElement {
-    switch (section.kind) {
-        case 'snippets':
-            return createSnippetsSection(section.title, section.items)
-        case 'info':
-            return createInfoSection(section.title, section.blocks)
-        default: {
-            const unhandled: never = section
-            throw new Error(`Unknown section: ${JSON.stringify(unhandled)}`)
-        }
-    }
-}
-
-function createBottomSection(
-    content: HTMLElement,
-    id: string
-): HTMLElement {
-    const section = document.createElement('section')
-    section.className = 'section-bottom'
-    section.id = id
-    section.appendChild(content)
-    return section
-}
-
-function sectionObserver(): void {
-    observeSections({
-        root: document.querySelector('.scroll-container'),
-        sections: document.querySelectorAll<HTMLElement>('.section-bottom'),
-        links: document.querySelectorAll<HTMLAnchorElement>('.main-nav_link'),
-        threshold: 0.6,
-    })
-}
-
+import { about, contactCta, offers, otherProjectsTitle, profile, sections, shownProjects } from './content'
+import './home/home.css'
 
 window.addEventListener('DOMContentLoaded', () => {
-    insertHeader(sections.map(s => ({ label: s.navLabel, href: `#${s.id}` })))
-
+    document.body.classList.add('home')
     const main = document.querySelector('main') as HTMLElement
 
-    insertHeroSection(main, heroData)
+    main.append(
+        createWorkSection({
+            meta: sections.work,
+            cards: [...shownProjects('featured'), ...shownProjects('card')],
+            otherTitle: otherProjectsTitle,
+            other: shownProjects('list'),
+        }),
+        createWorkWithMeSection(sections.workWithMe, offers),
+        createAboutSection(sections.about, about),
+        createContactCta(profile, contactCta.title, contactCta.buttonPrefix)
+    )
 
-    const scrollContainer = document.createElement('div')
-    scrollContainer.className = 'scroll-container'
-    main.appendChild(scrollContainer)
+    const navItems = Object.values(sections).map(s => ({ label: s.navLabel, href: `#${s.id}` }))
+    document.body.prepend(createProfileSidebar(profile, navItems))
 
-    sections.forEach(section => {
-        scrollContainer.appendChild(
-            createBottomSection(createSectionContent(section), section.id)
-        )
+    const links = document.querySelectorAll<HTMLAnchorElement>('.section-nav_link')
+    // The page opens on Work, before the observer has seen a section cross its band
+    links[0]?.classList.add('is-active')
+    observeSections({
+        root: null,
+        sections: main.querySelectorAll<HTMLElement>('.home-section'),
+        links,
+        rootMargin: '-35% 0px -55% 0px',
     })
-
-    sectionObserver()
 })

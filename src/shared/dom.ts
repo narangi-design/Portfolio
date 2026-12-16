@@ -15,3 +15,19 @@ export function append<T extends HTMLElement>(parent: T, ...children: (Node | nu
     for (const child of children) if (child) parent.appendChild(child)
     return parent
 }
+
+/** True for links that leave the site: they open in a new tab. mailto: and same-site paths stay. */
+export function isExternal(url: string): boolean {
+    return /^https?:\/\//.test(url)
+}
+
+/** An <a> with a class and optional text; links that leave the site open in a new tab */
+export function link(url: string, className?: string, text?: string): HTMLAnchorElement {
+    const a = el('a', className, text)
+    a.href = url
+    if (isExternal(url)) {
+        a.target = '_blank'
+        a.rel = 'noopener noreferrer'
+    }
+    return a
+}

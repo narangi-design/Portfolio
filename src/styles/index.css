@@ -4,10 +4,22 @@
   box-sizing: border-box;
 }
 
+html {
+  background-color: var(--color-background);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+}
+
+/* The window scrolls the page: a sticky sidebar beside the content, stacked on phones */
 body {
-  margin: 0;
   display: flex;
   min-height: 100vh;
+  font-family: var(--font-family-body);
+  color: var(--color-text-primary);
 }
 
 @media (max-width: 48rem) {
@@ -18,76 +30,8 @@ body {
 
 main {
   flex: 1;
-  margin-left: var(--header-width);
-  padding: var(--layout-padding);
-  padding-left: calc(var(--space-l) + var(--space-s));
-  background-color: var(--color-background);
-  box-sizing: border-box;
-  overflow-y: auto;
+  min-width: 0;
   outline: none;
-  height: 100vh;
-  display: flex;
-  flex-direction: column;
-}
-
-@media (max-width: 48rem) {
-  main {
-    margin-left: 0;
-    margin-top: var(--mobile-bar-height);
-    padding: var(--layout-padding);
-    overflow: auto;
-    height: auto;
-  }
-}
-
-.scroll-container {
-  overflow-y: auto;
-  box-sizing: border-box;
-  flex: 1;
-
-  scroll-snap-type: y mandatory;
-  scroll-behavior: smooth;
-  scrollbar-width: none;
-}
-
-.section-bottom {
-  min-height: 100%;
-
-  display: flex;
-  align-items: flex-end;
-
-  scroll-snap-align: start;
-}
-
-@media (max-width: 48rem) {
-  .scroll-container {
-    overflow: visible;
-    scroll-snap-type: none;
-  }
-
-  .section-bottom {
-    scroll-snap-align: none;
-    min-height: auto;
-  }
-}
-
-/* Too short for a sticky hero + snap area: fall back to plain page scroll */
-@media (min-width: 48.01rem) and (max-height: 37.5rem) {
-  .scroll-container {
-    flex: none;
-    overflow: visible;
-    scroll-snap-type: none;
-  }
-
-  .section-bottom {
-    scroll-snap-align: none;
-    min-height: auto;
-  }
-}
-
-.section-bottom>* {
-  width: 100%;
-  padding-bottom: var(--layout-padding);
 }
 
 h1,
