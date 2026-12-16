@@ -3,6 +3,7 @@ import insertHeroSection from './hero'
 import createInfoSection from './info-section'
 import createSnippetsSection from './project-snippets'
 import { heroData, sections, type PageSection } from './content'
+import { observeSections } from './shared/section-observer'
 
 function createSectionContent(section: PageSection): HTMLElement {
     switch (section.kind) {
@@ -29,22 +30,12 @@ function createBottomSection(
 }
 
 function sectionObserver(): void {
-    const root = document.querySelector('.scroll-container')
-    const mainNavLinks = document.querySelectorAll<HTMLAnchorElement>('.main-nav_link')
-    const observer = new IntersectionObserver(
-        entries => {
-            for (const entry of entries) {
-                if (!entry.isIntersecting) continue
-                const id = (entry.target as HTMLElement).id
-                if (!id) continue
-                mainNavLinks.forEach(link =>
-                    link.classList.toggle('is-active', link.getAttribute('href') === `#${id}`)
-                )
-            }
-        },
-        { root, threshold: 0.6 }
-    )
-    document.querySelectorAll<HTMLElement>('.section-bottom').forEach(s => observer.observe(s))
+    observeSections({
+        root: document.querySelector('.scroll-container'),
+        sections: document.querySelectorAll<HTMLElement>('.section-bottom'),
+        links: document.querySelectorAll<HTMLAnchorElement>('.main-nav_link'),
+        threshold: 0.6,
+    })
 }
 
 

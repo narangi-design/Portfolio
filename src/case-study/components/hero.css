@@ -1,0 +1,126 @@
+.case-hero {
+  display: grid;
+  grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
+  gap: var(--case-gap);
+}
+
+@media (max-width: 56rem) {
+  .case-hero {
+    grid-template-columns: 1fr;
+  }
+}
+
+.case-hero_intro {
+  padding: var(--space-l);
+  gap: var(--space-s);
+}
+
+.case-hero_title {
+  font-size: var(--text-display);
+  line-height: 1.1;
+  text-align: start;
+}
+
+.case-hero_lead {
+  font-size: var(--text-lead);
+  color: var(--color-text-primary);
+}
+
+.case-hero_links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-s);
+  margin-top: var(--space-xs);
+}
+
+.case-button {
+  display: inline-block;
+  padding: calc(var(--space-xs) + 0.125rem) var(--space-s);
+  border: var(--border-width-m) solid var(--interactive-default);
+  border-radius: var(--radius-xs);
+  font-weight: var(--font-weight-medium);
+}
+
+.case-button--primary {
+  background-color: var(--interactive-default);
+  color: var(--color-text-inverse);
+}
+
+.case-button--primary:hover {
+  background-color: var(--interactive-hover);
+  border-color: var(--interactive-hover);
+  color: var(--color-text-inverse);
+}
+
+.case-hero_note {
+  display: flex;
+  gap: var(--space-xs);
+  align-items: flex-start;
+  margin-top: var(--space-xs);
+  padding-top: var(--space-s);
+  border-top: var(--border-width-s) solid var(--color-surface-elevated);
+  font-size: var(--text-caption);
+}
+
+.case-hero_note .case-icon {
+  flex: none;
+  width: 1.1rem;
+  height: 1.1rem;
+  margin-top: 0.1rem;
+}
+
+.case-hero_stats {
+  justify-content: center;
+  padding-block: var(--space-xs);
+}
+
+.stat-list {
+  display: flex;
+  flex-direction: column;
+}
+
+.stat {
+  display: flex;
+  flex-direction: column-reverse;
+  /* Reversed, so flex-end is the top: values line up across a row when a label wraps */
+  justify-content: flex-end;
+  gap: var(--space-xxs);
+  padding-block: var(--space-s);
+}
+
+.stat + .stat {
+  border-top: var(--border-width-s) solid var(--color-surface-elevated);
+}
+
+.stat_value {
+  font-family: var(--font-family-heading);
+  font-weight: var(--font-weight-bold);
+  font-size: var(--text-stat);
+  line-height: 1;
+  color: var(--interactive-default);
+}
+
+.stat_label {
+  font-family: var(--font-family-body);
+  font-size: var(--text-caption);
+  color: var(--color-text-secondary);
+}
+
+@media (max-width: 56rem) {
+  .case-hero_stats .stat-list {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: var(--space-m);
+  }
+
+  .stat + .stat {
+    border-top: none;
+  }
+}
+
+/* A mat as wide as a card's padding, like the chats get from their step cards,
+   so the light screenshot doesn't meet the dark page edge to edge */
+.case-hero_image img {
+  padding: var(--space-m);
+  background-color: var(--color-surface-alt);
+}

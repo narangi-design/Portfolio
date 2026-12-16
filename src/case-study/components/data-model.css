@@ -1,0 +1,119 @@
+.data-model {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-xs);
+}
+
+.data-model_intro {
+  max-width: 48rem;
+}
+
+.data-model_diagram {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-s);
+  margin: var(--space-m) 0 var(--space-xs);
+  padding: 0;
+  list-style: none;
+}
+
+.data-model_entity {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-xxs);
+  padding: var(--space-xs) var(--space-s);
+  border: var(--border-width-m) solid var(--color-border-strong);
+  border-radius: var(--radius-s);
+  background-color: var(--color-surface-alt);
+  text-align: center;
+}
+
+.data-model_entity h4 {
+  font-size: var(--text-heading);
+}
+
+.data-model_entity--core {
+  border-color: var(--interactive-default);
+}
+
+.data-model_entity--core h4 {
+  color: var(--interactive-default);
+}
+
+.data-model_details,
+.data-model_links {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.data-model_details li,
+.data-model_links li {
+  font-size: var(--text-caption);
+}
+
+.data-model_links li {
+  color: var(--color-text-primary);
+}
+
+.data-model_connector {
+  display: none;
+}
+
+/* Wide screens: the boxes and connector lines sit on the grid the content describes */
+@media (min-width: 56rem) {
+  .data-model_diagram {
+    display: grid;
+    grid-template-columns: var(--dm-columns);
+    grid-template-rows: var(--dm-rows);
+    grid-template-areas: var(--dm-areas);
+    gap: 0;
+  }
+
+  .data-model_entity {
+    justify-content: center;
+  }
+
+  .data-model_links {
+    display: none;
+  }
+
+  .data-model_connector {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+  }
+
+  .data-model_line {
+    position: absolute;
+    background-color: var(--color-border-strong);
+  }
+
+  .data-model_label {
+    position: relative;
+    font-family: var(--font-family-body);
+    font-size: var(--text-caption);
+    color: var(--color-text-secondary);
+  }
+
+  .data-model_connector--horizontal .data-model_line {
+    left: 0;
+    right: 0;
+    height: var(--border-width-m);
+  }
+
+  .data-model_connector--horizontal .data-model_label {
+    transform: translateY(-0.8rem);
+  }
+
+  .data-model_connector--vertical .data-model_line {
+    top: 0;
+    bottom: 0;
+    width: var(--border-width-m);
+  }
+
+  .data-model_connector--vertical .data-model_label {
+    transform: translateX(calc(50% + 0.75rem));
+  }
+}

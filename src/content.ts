@@ -6,6 +6,7 @@ import htmlIcon from './assets/img/techs/html5.svg?raw'
 import type { HeroDefinition } from './hero'
 import type { SnippetDefinition } from './project-snippets'
 import type { InfoBlock } from './info-section'
+import { projects } from './projects'
 
 interface SectionBase {
     id: string
@@ -39,36 +40,7 @@ export const sections: PageSection[] = [
         navLabel: 'Projects',
         title: 'Projects',
         kind: 'snippets',
-        items: [
-            {
-                title: 'Book Club',
-                url: 'https://bookclub.narangi.design/',
-                descr: 'Solo-built full-stack platform: library, voting, stats, Telegram bot. Invite-only.',
-                labels: ['React', 'FastAPI', 'PostgreSQL', 'Telegram Bot API'],
-                image: '',
-            },
-            {
-                title: 'Hue Glue',
-                url: 'https://narangi-design.github.io/hue-glue-game/',
-                descr: 'Color puzzle with perceptually even Oklab gradients and keyboard drag-and-drop.',
-                labels: ['TypeScript', 'React', 'Vitest', 'Claude Code'],
-                image: '',
-            },
-            {
-                title: 'Keyboard Tester',
-                url: 'https://narangi-design.github.io/keyboard-tester/',
-                descr: 'Web application to test your desktop keyboard. For now only for Windows',
-                labels: ['TypeScript', 'React', 'CSS', 'Jest'],
-                image: '',
-            },
-            {
-                title: 'Soyka NL',
-                url: 'https://www.soyka.nl/',
-                descr: 'Website for a non-profit organization advocating for human rights and democracy',
-                labels: ['Wix', 'CSS'],
-                image: '',
-            },
-        ],
+        items: projects,
     },
     {
         id: 'about',

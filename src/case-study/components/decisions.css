@@ -1,0 +1,25 @@
+.decisions_major {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(16rem, 100%), 1fr));
+  gap: var(--case-gap);
+}
+
+.decisions_minor {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(14rem, 100%), 1fr));
+  gap: var(--space-s) var(--space-l);
+}
+
+.decisions_minor-item {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-xxs);
+}
+
+.decisions_minor-item h4 {
+  font-size: var(--text-body);
+}
+
+.decisions_minor-item p {
+  font-size: var(--text-caption);
+}

@@ -1,0 +1,117 @@
+.journey_header {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-xxs);
+}
+
+.journey_steps {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(17.5rem, 100%), 1fr));
+  gap: var(--case-gap);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.journey_item {
+  display: flex;
+}
+
+.journey_item--wide {
+  grid-column: 1 / -1;
+}
+
+.journey_step {
+  flex: 1;
+  min-width: 0;
+}
+
+/* The chat grows so the step texts line up along the bottom of the row */
+.journey_step .chat {
+  flex: 1 1 auto;
+  margin-bottom: var(--space-xs);
+}
+
+.journey_step-n {
+  font-family: var(--font-family-heading);
+  font-weight: var(--font-weight-bold);
+  letter-spacing: 0;
+  text-transform: none;
+}
+
+.journey_step-title {
+  font-size: var(--text-heading);
+}
+
+.journey_outcome {
+  flex: 1;
+  flex-direction: row;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-l);
+}
+
+.journey_outcome-image {
+  flex: 0 1 15rem;
+  min-width: 0;
+}
+
+.journey_outcome-text {
+  flex: 1 1 20rem;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-xs);
+}
+
+.journey_outcome-lead {
+  margin-bottom: var(--space-xs);
+}
+
+.journey_extras {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-s);
+  margin-top: var(--space-s);
+}
+
+.journey_extras-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(17.5rem, 100%), 1fr));
+  gap: var(--case-gap);
+}
+
+.feature-list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-s);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.feature-list_item {
+  display: flex;
+  gap: var(--space-s);
+  align-items: flex-start;
+}
+
+.feature-list_item .case-icon {
+  flex: none;
+  width: 1.4rem;
+  height: 1.4rem;
+  color: var(--interactive-default);
+}
+
+.feature-list_item strong {
+  font-weight: var(--font-weight-medium);
+  color: var(--color-text-primary);
+}
+
+.feature-list--ruled {
+  gap: 0;
+}
+
+.feature-list--ruled .feature-list_item {
+  padding-block: var(--space-s);
+  border-top: var(--border-width-s) solid var(--color-surface-elevated);
+}

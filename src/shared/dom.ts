@@ -1,0 +1,17 @@
+/** createElement with a class and optional text, the pattern every component repeats */
+export function el<K extends keyof HTMLElementTagNameMap>(
+    tag: K,
+    className?: string,
+    text?: string
+): HTMLElementTagNameMap[K] {
+    const node = document.createElement(tag)
+    if (className) node.className = className
+    if (text !== undefined) node.textContent = text
+    return node
+}
+
+/** Appends children, skipping empty slots, and returns the parent */
+export function append<T extends HTMLElement>(parent: T, ...children: (Node | null | undefined | false)[]): T {
+    for (const child of children) if (child) parent.appendChild(child)
+    return parent
+}
