@@ -9,20 +9,31 @@
   width: var(--sidebar-width);
   height: 100vh;
   height: 100dvh;
-  /* A very short window can't fit the column: it scrolls on its own then, nothing gets cut */
-  overflow-y: auto;
-  scrollbar-width: none;
   display: flex;
   flex-direction: column;
-  gap: clamp(2rem, 6vh, 3.5rem);
-  padding: clamp(2rem, 6vh, 3.5rem) var(--sidebar-padding);
+  /* Vertical rhythm follows the window height, so the whole column fits down to ~35rem */
+  gap: clamp(1rem, 4vh, 3.5rem);
+  padding: clamp(1.25rem, 5vh, 3.5rem) var(--sidebar-padding);
   background-color: var(--color-background-sidebar);
+}
+
+/* Shorter still: the column scrolls with the page instead of sticking, nothing gets cut */
+@media (min-width: 48.01rem) and (max-height: 35rem) {
+  .sidebar {
+    position: static;
+    align-self: flex-start;
+    height: auto;
+  }
+
+  .profile_contacts {
+    margin-top: 0;
+  }
 }
 
 .profile {
   display: flex;
   flex-direction: column;
-  gap: clamp(2rem, 6vh, 3.5rem);
+  gap: clamp(1rem, 4vh, 3.5rem);
 }
 
 .profile_site {
@@ -36,20 +47,20 @@
 .profile_intro {
   display: flex;
   flex-direction: column;
-  gap: 1.5rem;
+  gap: clamp(0.75rem, 2.4vh, 1.5rem);
 }
 
 .profile_name {
   /* One word per line in the column */
   inline-size: min-content;
-  font-size: clamp(2.25rem, 3.6vw, 3.25rem);
+  font-size: clamp(2.25rem, min(3.6vw, 6.5vh), 3.25rem);
   font-weight: var(--font-weight-bold);
   line-height: 1.1;
   text-align: start;
 }
 
 .profile_tagline {
-  font-size: 1.125rem;
+  font-size: clamp(1rem, 2.4vh, 1.125rem);
   line-height: 1.5;
   color: var(--color-text-body);
 }
@@ -85,9 +96,9 @@
   display: flex;
   align-items: center;
   gap: 0.75rem;
-  padding: 0.625rem 0;
+  padding: clamp(0.25rem, 1.1vh, 0.625rem) 0;
   font-family: var(--font-family-heading);
-  font-size: 1.375rem;
+  font-size: clamp(1.125rem, 3vh, 1.375rem);
   color: var(--color-text-meta);
 }
 
