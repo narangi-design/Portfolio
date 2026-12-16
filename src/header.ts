@@ -1,9 +1,5 @@
-import githubIcon from './assets/img/social-links/github.svg?raw'
-import linkedinIcon from './assets/img/social-links/linkedin.svg?raw'
-import emailIcon from './assets/img/social-links/email.svg?raw'
-
 import { el, append, link } from './shared/dom'
-import type { Profile, SiteLink } from './content'
+import type { Profile } from './content'
 import './header.css'
 
 export interface NavItem {
@@ -26,10 +22,16 @@ function createSectionNav(items: NavItem[]): HTMLElement {
     return nav
 }
 
-function createContacts(profile: Profile): HTMLElement {
-    const links = el('div', 'profile_links')
-    for (const item of profile.links) links.appendChild(link(item.url, 'profile_link', `${item.label} ↗`))
-    return append(el('div', 'profile_contacts'), link(`mailto:${profile.email}`, 'profile_email', profile.email), links)
+/**
+ * Email first and in the accent colour, then the profiles. Shared by both sidebars;
+ * the compact one has no room for the address, so it passes a short label.
+ */
+function createContacts(profile: Profile, className: string, emailLabel = profile.email): HTMLElement {
+    const links = el('div', 'contacts_links')
+    for (const item of profile.links) links.appendChild(link(item.url, 'contacts_link', `${item.label} ↗`))
+    const email = link(`mailto:${profile.email}`, 'contacts_email', emailLabel)
+    if (emailLabel !== profile.email) email.title = profile.email
+    return append(el('div', `contacts ${className}`), email, links)
 }
 
 /**
@@ -54,37 +56,10 @@ export function createProfileSidebar(profile: Profile, navItems: NavItem[]): HTM
         )
     )
 
-    return append(el('div', 'sidebar'), header, createSectionNav(navItems), createContacts(profile))
+    return append(el('div', 'sidebar'), header, createSectionNav(navItems), createContacts(profile, 'profile_contacts'))
 }
 
 /* ---------- Compact: the narrow case study sidebar ---------- */
-
-const socialIcons: Record<string, string> = {
-    GitHub: githubIcon,
-    LinkedIn: linkedinIcon,
-    'E-mail': emailIcon,
-}
-
-function createSocialLink(item: SiteLink): HTMLElement {
-    const a = link(item.url, 'social-link')
-    a.setAttribute('aria-label', item.label)
-    a.title = item.label
-
-    const icon = el('span', 'social-link_icon')
-    icon.setAttribute('aria-hidden', 'true')
-    // A bundled SVG file, not content
-    icon.innerHTML = socialIcons[item.label] ?? ''
-
-    return append(a, icon)
-}
-
-function createSocialLinksNav(profile: Profile): HTMLElement {
-    const nav = el('nav', 'social-links-nav')
-    nav.setAttribute('aria-label', 'Social links')
-    const items = [...profile.links, { label: 'E-mail', url: `mailto:${profile.email}` }]
-    for (const item of items) nav.appendChild(createSocialLink(item))
-    return nav
-}
 
 function createMainNav(items: NavItem[]): HTMLElement {
     const nav = el('nav', 'main-nav')
@@ -100,14 +75,15 @@ export interface CompactHeaderOptions {
     sectionNavOnMobile?: boolean
 }
 
-/** Case studies: icons, a way back and the page's sections, in a narrow sticky column */
+/** Case studies: a way back, the page's sections and the contacts, in a narrow sticky column */
 export function createCompactHeader(profile: Profile, navItems: NavItem[], options: CompactHeaderOptions = {}): HTMLElement {
     const header = el('header', 'site-header')
     if (options.sectionNavOnMobile) header.classList.add('site-header--sections')
 
-    header.appendChild(createSocialLinksNav(profile))
-    if (options.backLink) header.appendChild(link(options.backLink.href, 'back-link', `← ${options.backLink.label}`))
-    header.appendChild(createMainNav(navItems))
-
-    return header
+    return append(
+        header,
+        options.backLink ? link(options.backLink.href, 'back-link', `← ${options.backLink.label}`) : null,
+        createMainNav(navItems),
+        createContacts(profile, 'site-header_contacts', 'Email')
+    )
 }

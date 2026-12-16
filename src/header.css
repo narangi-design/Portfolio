@@ -126,25 +126,33 @@
   background-color: var(--interactive-default);
 }
 
-.profile_contacts {
-  margin-top: auto;
+/* Contacts, the same in both sidebars: email in the accent colour, then the profiles */
+.contacts {
   display: flex;
   flex-direction: column;
   gap: 0.625rem;
 }
 
-.profile_email {
+.contacts_email {
   font-weight: var(--font-weight-medium);
 }
 
-.profile_links {
+.contacts_links {
   display: flex;
   flex-wrap: wrap;
   gap: var(--space-xs) 1.25rem;
 }
 
-.profile_link {
+.contacts_link {
   color: var(--color-text-body);
+}
+
+.contacts_link:hover {
+  color: var(--interactive-hover);
+}
+
+.profile_contacts {
+  margin-top: auto;
 }
 
 /* Phones: a static profile block, then the section nav sticks to the top as tabs */
@@ -253,59 +261,9 @@
     height: var(--mobile-bar-height);
     flex-direction: row;
     align-items: center;
-    justify-content: center;
+    justify-content: space-between;
     padding: var(--space-xs) var(--layout-padding);
   }
-}
-
-.social-links-nav {
-  display: flex;
-  flex-direction: row;
-  justify-content: center;
-  gap: var(--space-s);
-}
-
-.social-link {
-  position: relative;
-
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: var(--space-xxs);
-
-  color: var(--interactive-default);
-  text-decoration: none;
-
-  transition:
-    transform var(--transition-base),
-    box-shadow var(--transition-base);
-}
-
-.social-link:hover,
-.social-link:focus-visible {
-  color: var(--interactive-hover);
-}
-
-.social-link:hover {
-  transform: translateY(-0.15rem);
-  box-shadow: 0 0.2rem 2rem rgba(0, 0, 0, 0.1);
-}
-
-.social-link:active {
-  color: var(--interactive-active);
-}
-
-.social-link:focus-visible {
-  outline: var(--interactive-focus-outline);
-  outline-offset: var(--focus-outline-offset);
-}
-
-.social-link_icon svg {
-  width: var(--icon-m);
-  height: var(--icon-m);
-  display: block;
-
-  fill: currentColor;
 }
 
 .main-nav {
@@ -326,9 +284,22 @@
 }
 
 .back-link {
-  margin-top: var(--space-l);
   padding-left: var(--space-xs);
   font-size: var(--text-caption);
+}
+
+/* Narrow column: everything stacked, at the back link's size */
+.site-header_contacts {
+  padding-left: var(--space-xs);
+}
+
+.site-header_contacts a {
+  font-size: var(--text-caption);
+}
+
+.site-header_contacts .contacts_links {
+  flex-direction: column;
+  gap: 0.625rem;
 }
 
 /* Pages with sections (case studies): on phones the nav becomes a sticky row under the top bar */
@@ -340,7 +311,7 @@
     column-gap: var(--space-m);
   }
 
-  .site-header--sections .social-links-nav,
+  .site-header--sections .site-header_contacts,
   .site-header--sections .back-link {
     height: var(--mobile-bar-height);
     display: flex;
@@ -350,6 +321,8 @@
   }
 
   .site-header--sections .main-nav {
+    /* Under the bar's back link and contacts, which come after it in the DOM */
+    order: 1;
     display: flex;
     flex: 1 0 100%;
     flex-direction: row;
@@ -368,6 +341,14 @@
 
   .site-header--sections .main-nav_link {
     font-size: var(--text-caption);
+  }
+
+  /* In the top bar: one row beside the back link */
+  .site-header_contacts,
+  .site-header_contacts .contacts_links {
+    flex-direction: row;
+    align-items: center;
+    gap: var(--space-s);
   }
 
   .site-header--sections .main-nav_link:hover {
