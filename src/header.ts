@@ -80,11 +80,28 @@ function createMainNav(items: NavItem[]): HTMLElement {
     return nav
 }
 
-export default function insertHeader(navItems: NavItem[]): void {
+export interface HeaderOptions {
+    /** A link back up the site, shown above the main nav (e.g. from a case study to all projects) */
+    backLink?: NavItem
+    /** On phones, keep the section links as a sticky scrollable row under the top bar */
+    sectionNavOnMobile?: boolean
+}
+
+function createBackLink(item: NavItem): HTMLElement {
+    const a = document.createElement('a')
+    a.className = 'back-link'
+    a.href = item.href
+    a.textContent = `← ${item.label}`
+    return a
+}
+
+export default function insertHeader(navItems: NavItem[], options: HeaderOptions = {}): void {
     const header = document.createElement('header')
     header.className = 'site-header'
+    if (options.sectionNavOnMobile) header.classList.add('site-header--sections')
 
     header.appendChild(createSocialLinksNav())
+    if (options.backLink) header.appendChild(createBackLink(options.backLink))
     header.appendChild(createMainNav(navItems))
 
     document.body.insertAdjacentElement('afterbegin', header)

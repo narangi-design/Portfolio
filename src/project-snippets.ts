@@ -10,8 +10,11 @@ function createSnippet(snippet: SnippetDefinition): HTMLElement {
     const a = document.createElement('a')
     a.href = snippet.url
     a.className = 'snippet'
-    a.target = '_blank'
-    a.rel = 'noopener noreferrer'
+    // Case studies live on this site; only outside projects open in a new tab
+    if (/^https?:\/\//.test(snippet.url)) {
+        a.target = '_blank'
+        a.rel = 'noopener noreferrer'
+    }
 
     a.innerHTML = `
         <!--<img src="${snippet.image}" alt="${snippet.title}" />-->
@@ -27,7 +30,7 @@ function createSnippet(snippet: SnippetDefinition): HTMLElement {
     return a
 }
 
-function createSnippetsGrid(snippets: SnippetDefinition[]): HTMLElement {
+export function createSnippetsGrid(snippets: SnippetDefinition[]): HTMLElement {
     const grid = document.createElement('div')
     grid.className = 'snippet-grid'
 

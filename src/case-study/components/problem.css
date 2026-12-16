@@ -1,0 +1,124 @@
+.problem {
+  display: grid;
+  grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+  gap: var(--case-gap);
+}
+
+@media (max-width: 56rem) {
+  .problem {
+    grid-template-columns: 1fr;
+  }
+}
+
+.then-now {
+  width: 100%;
+  border-collapse: collapse;
+  font-family: var(--font-family-body);
+  font-size: var(--text-body);
+}
+
+.then-now th,
+.then-now td {
+  padding: var(--space-xs) var(--space-s) var(--space-xs) 0;
+  text-align: start;
+  vertical-align: top;
+  line-height: 1.4;
+}
+
+.then-now thead th {
+  padding-bottom: var(--space-xs);
+  font-size: var(--text-caption);
+  font-weight: var(--font-weight-medium);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--color-text-secondary);
+}
+
+.then-now thead .then-now_now {
+  color: var(--interactive-default);
+}
+
+.then-now tbody tr {
+  border-top: var(--border-width-s) solid var(--color-surface-elevated);
+}
+
+.then-now tbody th {
+  font-weight: var(--font-weight-medium);
+  color: var(--color-text-primary);
+}
+
+.then-now td.then-now_then {
+  color: var(--color-text-secondary);
+}
+
+.then-now td.then-now_now {
+  color: var(--color-text-primary);
+}
+
+@media (max-width: 40rem) {
+  .then-now thead {
+    display: none;
+  }
+
+  .then-now tbody tr {
+    display: grid;
+    grid-template-columns: 1fr;
+    padding-block: var(--space-xs);
+  }
+
+  .then-now th,
+  .then-now td {
+    padding: 0;
+  }
+
+  .then-now td.then-now_then::before {
+    content: 'Then: ';
+  }
+
+  .then-now td.then-now_now::before {
+    content: 'Now: ';
+    color: var(--interactive-default);
+  }
+}
+
+.case-highlight {
+  display: flex;
+  gap: var(--space-m);
+  align-items: center;
+  margin-top: var(--space-xs);
+  padding: var(--space-s) var(--space-m);
+  border-left: var(--border-width-m) solid var(--interactive-default);
+  border-left-width: 0.25rem;
+  border-radius: var(--radius-xs);
+  background-color: var(--color-surface-alt);
+}
+
+.case-highlight_value {
+  flex: none;
+  font-family: var(--font-family-heading);
+  font-weight: var(--font-weight-bold);
+  font-size: var(--text-stat);
+  line-height: 1;
+  color: var(--interactive-default);
+}
+
+.case-highlight_text {
+  color: var(--color-text-primary);
+}
+
+/* Sits at the bottom of the statement card, level with the highlight beside it */
+.problem_growth {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-s);
+  margin-top: auto;
+  padding-top: var(--space-m);
+}
+
+.problem_stage {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-xxs);
+  padding-top: var(--space-s);
+  border-top: var(--border-width-s) solid var(--color-surface-elevated);
+}

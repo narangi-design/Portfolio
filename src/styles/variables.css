@@ -126,6 +126,8 @@
 
 :root {
   --header-width: 10rem;
+  --mobile-bar-height: 4rem;
+  --mobile-section-nav-height: 2.75rem;
   --layout-padding: var(--space-l);
 }
 

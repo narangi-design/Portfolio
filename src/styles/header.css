@@ -16,7 +16,7 @@
     top: auto;
     left: auto;
     width: 100%;
-    height: 4rem;
+    height: var(--mobile-bar-height);
     flex-direction: row;
     align-items: center;
     justify-content: center;
@@ -101,6 +101,57 @@
 @media (max-width: 48rem) {
   .main-nav {
     display: none;
+  }
+}
+
+.back-link {
+  margin-top: var(--space-l);
+  padding-left: var(--space-xs);
+  font-size: var(--text-caption);
+}
+
+/* Pages with sections (case studies): on phones the nav becomes a sticky row under the top bar */
+@media (max-width: 48rem) {
+  .site-header--sections {
+    height: auto;
+    flex-wrap: wrap;
+    padding-block: 0;
+    column-gap: var(--space-m);
+  }
+
+  .site-header--sections .social-links-nav,
+  .site-header--sections .back-link {
+    height: var(--mobile-bar-height);
+    display: flex;
+    align-items: center;
+    margin: 0;
+    padding: 0;
+  }
+
+  .site-header--sections .main-nav {
+    display: flex;
+    flex: 1 0 100%;
+    flex-direction: row;
+    align-items: center;
+    gap: var(--space-m);
+    height: var(--mobile-section-nav-height);
+    margin: 0;
+    padding: 0;
+    overflow-x: auto;
+    scrollbar-width: none;
+    white-space: nowrap;
+    border-top: var(--border-width-s) solid var(--color-surface-elevated);
+    /* Soft edges hint that the row scrolls sideways */
+    mask-image: linear-gradient(to right, transparent, #000 var(--space-s), #000 calc(100% - var(--space-s)), transparent);
+  }
+
+  .site-header--sections .main-nav_link {
+    font-size: var(--text-caption);
+  }
+
+  .site-header--sections .main-nav_link:hover {
+    transform: none;
+    box-shadow: none;
   }
 }
 

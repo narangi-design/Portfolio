@@ -33,7 +33,7 @@ main {
 @media (max-width: 48rem) {
   main {
     margin-left: 0;
-    margin-top: 4rem;
+    margin-top: var(--mobile-bar-height);
     padding: var(--layout-padding);
     overflow: auto;
     height: auto;
