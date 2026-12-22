@@ -1,0 +1,223 @@
+/* A UX stage (stage.ts): heading, the before/after slider, and what changed */
+.stage {
+  display: grid;
+  gap: var(--space-m) var(--case-group-space);
+}
+
+.stage_head {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-xxs);
+}
+
+/* Phone screens are tall: the slider on the left, heading and changes beside it */
+@media (min-width: 48.0625rem) {
+  .stage--phone {
+    grid-template-columns: minmax(12rem, 16rem) minmax(0, 1fr);
+    grid-template-rows: auto 1fr;
+    align-items: start;
+  }
+
+  .stage--phone .compare {
+    grid-column: 1;
+    grid-row: 1 / span 2;
+  }
+
+  .stage--phone .stage_head,
+  .stage--phone .changes {
+    grid-column: 2;
+  }
+}
+
+.stage--phone .compare {
+  justify-self: center;
+}
+
+/* The changes: a list with row lines, old in grey, new in full colour */
+.changes {
+  margin: 0;
+}
+
+.changes_row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--space-s);
+  padding-block: var(--space-s);
+  border-top: var(--border-width-s) solid var(--color-surface-elevated);
+}
+
+.changes_before,
+.changes_after {
+  margin: 0;
+  line-height: 1.45;
+}
+
+.changes_before {
+  color: var(--color-text-secondary);
+}
+
+/*
+ * The positive side of the case, without lines: an icon in each label, a check in the
+ * case's accent colour for After, a muted cross for Before; the new text is also
+ * brighter and slightly heavier.
+ */
+.changes_icon {
+  display: inline-block;
+  width: 1.15em;
+  height: 1.15em;
+  margin-right: 0.35em;
+  vertical-align: -0.25em;
+  stroke-width: 2.4;
+}
+
+.changes_after .changes_icon {
+  color: var(--case-accent, var(--color-decor));
+  stroke-width: 3;
+}
+
+.changes_after {
+  font-weight: var(--font-weight-medium);
+  color: var(--color-text-primary);
+}
+
+
+
+.changes_tag {
+  display: block;
+  margin-bottom: 0.125rem;
+  font-size: var(--text-caption);
+  font-weight: var(--font-weight-medium);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--color-text-meta);
+}
+
+.changes_after .changes_tag {
+  color: var(--case-accent, var(--color-decor));
+}
+
+/* Wide screens: the changes in two columns under the slider */
+.stage--wide .changes {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(18rem, 100%), 1fr));
+  column-gap: var(--case-group-space);
+}
+
+/* Narrow: before over after */
+@media (max-width: 30rem) {
+  .changes_row {
+    grid-template-columns: 1fr;
+    gap: var(--space-xxs);
+  }
+}
+
+/* Plain text blocks: no frame, side by side when there is room */
+.ux-columns {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(20rem, 100%), 1fr));
+  gap: var(--case-group-space);
+}
+
+.ux-text {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-xs);
+}
+
+.ux-text p {
+  margin: 0;
+}
+
+.ux-text_list {
+  margin: 0;
+  padding-left: 1.25rem;
+}
+
+.ux-text_list li + li {
+  margin-top: var(--space-xxs);
+}
+
+.case-lead {
+  max-width: 42rem;
+  margin: 0;
+  font-size: var(--text-lead);
+  color: var(--color-text-body);
+}
+
+/*
+ * Desktop screens: sized by the window's height as well as its width, so the heading
+ * and the screenshot fit on one screen of a small laptop (1.684 is the screenshots'
+ * aspect ratio). Where there is room, the changes stand to the right of the
+ * screenshot, one under another, instead of below it.
+ */
+.stage--wide .compare {
+  width: 100%;
+  max-width: max(30rem, calc((100svh - 10rem) * 1.684));
+}
+
+@media (min-width: 64rem) {
+  .stage--wide {
+    grid-template-columns: minmax(0, auto) minmax(15rem, 1fr);
+    align-items: start;
+  }
+
+  .stage--wide .stage_head {
+    grid-column: 1 / -1;
+  }
+
+  .stage--wide .changes {
+    display: block;
+  }
+
+  .stage--wide .changes_row {
+    grid-template-columns: 1fr;
+    gap: var(--space-xxs);
+  }
+
+  .stage--wide .changes_row:first-child {
+    padding-top: 0;
+    border-top: 0;
+  }
+}
+
+/* The outcome: a plain line, then the client's words, large, set apart by the accent bar */
+.ux-result {
+  gap: var(--space-m);
+}
+
+.ux-result > p {
+  font-size: var(--text-lead);
+  color: var(--color-text-primary);
+}
+
+/* The client's words: no frame */
+.ux-quote {
+  margin: var(--space-s) 0 0;
+}
+
+.ux-quote blockquote,
+.ux-quote blockquote p {
+  margin: 0;
+  font-family: var(--font-family-heading);
+  font-size: clamp(1.25rem, 2vw, 1.6rem);
+  line-height: 1.3;
+  letter-spacing: 0.02em;
+  color: var(--color-text-primary);
+}
+
+/* The quote marks in the case's accent colour */
+.ux-quote blockquote p::before {
+  content: '“';
+  color: var(--case-accent, var(--color-decor));
+}
+
+.ux-quote blockquote p::after {
+  content: '”';
+  color: var(--case-accent, var(--color-decor));
+}
+
+.ux-quote figcaption {
+  margin-top: var(--space-xs);
+  font-size: var(--text-caption);
+  color: var(--color-text-secondary);
+}

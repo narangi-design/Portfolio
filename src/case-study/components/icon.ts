@@ -12,6 +12,8 @@ const paths = {
     star: '<polygon points="12 3 14.8 8.8 21 9.6 16.5 13.9 17.6 20 12 17 6.4 20 7.5 13.9 3 9.6 9.2 8.8"/>',
     panel: '<rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18"/><path d="M8 13h8"/><path d="M8 16h5"/>',
     video: '<rect x="2" y="5" width="14" height="14" rx="2"/><path d="M16 10l6-3v10l-6-3"/>',
+    check: '<path d="M5 12.5l4.5 4.5L19 7"/>',
+    cross: '<path d="M7 7l10 10"/><path d="M17 7L7 17"/>',
 } as const
 
 export type IconName = keyof typeof paths

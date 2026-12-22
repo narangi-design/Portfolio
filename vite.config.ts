@@ -8,6 +8,7 @@ export default defineConfig({
             input: {
                 main: resolve(import.meta.dirname, 'index.html'),
                 bookClub: resolve(import.meta.dirname, 'projects/book-club/index.html'),
+                rescapeAi: resolve(import.meta.dirname, 'projects/rescape-ai/index.html'),
             },
         },
     },
