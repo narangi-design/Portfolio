@@ -1,4 +1,4 @@
-import bookClubShot from './assets/img/case-studies/book-club/home-desktop.webp'
+import bookClubShot from './assets/img/projects/book-club.webp'
 import showCatsShot from './assets/img/projects/show-cats.webp'
 import rescapeCover from './assets/img/projects/rescape-ai.webp'
 import medexShot from './assets/img/projects/medex-league.webp'
@@ -8,7 +8,7 @@ import hueGlueCover from './assets/img/projects/hue-glue.webp'
  * All copy for the home page, plus the project list the case studies reuse.
  *
  * Filling in later (docs/project-briefs.md): every optional field stays hidden until it
- * has a value, and a project without a url is not shown at all. Never put placeholder
+ * has a value, and a project with neither a case study nor a site is not shown at all. Never put placeholder
  * text in here; leave the field out instead.
  */
 
@@ -37,27 +37,37 @@ export interface ProjectImage {
 
 export interface Project {
     title: string
-    /** Case study path or live site. Without it the project is hidden. */
-    url?: string
-    /** First half of the kicker: 'Client', 'Own product' */
+    /** Path to the case study, if there is one */
+    caseStudy?: string
+    /** The live site, app or game */
+    site?: string
+    /** Button label for the site when 'Open the live site' doesn't fit, e.g. 'Play the game' */
+    siteLabel?: string
+    /** First half of the kicker, above the title: 'Client', 'Own product' */
     kind?: string
-    /** Second half of the kicker: the role or the platform ('UX', 'WordPress', 'game') */
+    /** Second half of the kicker: what was made ('website', 'landing page', 'game'). Never a skill or a tool: those go in stack */
     role?: string
-    /** One line: what it is */
+    /** One line: what it is. Shown in the list rows and case studies, not on the cards */
     descr?: string
-    /** One line: what changed for the client; follows descr in the same paragraph */
+    /** One line: what changed for the client; follows descr in the same paragraph, in the rows */
     outcome?: string
+    /** Skills and technologies, shown as tags under the title */
     stack?: string[]
     /** Screenshot, signed out, no member names. Cards without one show text only. */
     image?: ProjectImage
     /** featured: the wide card on top; card: the grid; list: the "Other projects" rows */
     placement: 'featured' | 'card' | 'list'
-    /** Closing line on the featured card, e.g. pointing to the case study */
-    cta?: string
 }
 
-/** A project that has enough data to be shown */
+/**
+ * A project that has somewhere to go: a case study, a live site or both.
+ * url is where its preview, title and list row lead: the case study if there is one.
+ */
 export type ShownProject = Project & { url: string }
+
+/** Button labels on the project cards */
+export const caseStudyLabel = 'Read the case study'
+export const siteLabel = 'Open the live site'
 
 export interface SectionMeta {
     id: string
@@ -107,25 +117,25 @@ export const profile: Profile = {
 export const projects: Project[] = [
     {
         title: 'Book Club',
-        url: '/projects/book-club/',
+        caseStudy: '/projects/book-club/',
+        site: 'https://bookclub.narangi.design/',
         kind: 'Own product',
-        role: 'solo, end to end',
+        role: 'web app + Telegram bot',
         descr: 'Case study: a Telegram bot and a web app that run a reading club from nomination to discussion.',
         stack: ['React', 'FastAPI', 'PostgreSQL', 'Telegram Bot API'],
         image: {
             src: bookClubShot,
-            alt: 'Book Club home page: club stats, the current book styled as a library card, recently read books',
-            width: 1897,
-            height: 1198,
+            alt: 'Book Club web app: the book the club is reading now, styled as a library card with a date stamp, and a row of recently read books',
+            width: 1200,
+            height: 845,
         },
         placement: 'featured',
-        cta: 'How I built it →',
     },
     {
         title: 'Show Cats',
-        url: 'https://showcats.hr/',
+        site: 'https://showcats.hr/',
         kind: 'Client',
-        role: 'WordPress',
+        role: 'website',
         descr: 'Website for a Croatian show-dance group.',
         outcome: 'They now edit and fill it themselves, without a developer: content goes in through WordPress, with a template ready for every page they need.',
         stack: ['WordPress', 'Hostinger'],
@@ -139,11 +149,11 @@ export const projects: Project[] = [
     },
     {
         title: 'Rescape AI',
-        url: 'https://rescapeai.com/',
+        site: 'https://rescapeai.com/',
         kind: 'Client',
-        role: 'UX',
+        role: 'UX improvements',
         descr: 'UX improvements to the Crop and Mask menus of an AI service that redesigns outdoor spaces, on mobile and desktop.',
-        stack: ['Figma'],
+        stack: ['UX design', 'Figma'],
         image: {
             src: rescapeCover,
             alt: 'Rescape AI logo with the title UX Improvement',
@@ -154,11 +164,11 @@ export const projects: Project[] = [
     },
     {
         title: 'Medex League',
-        url: 'https://medexleague.com/',
+        site: 'https://medexleague.com/',
         kind: 'Client',
-        role: 'Tilda',
+        role: 'landing page',
         descr: 'Lead-generation landing page for a skill-based competition platform for doctors, designed and built on Tilda.',
-        stack: ['Tilda'],
+        stack: ['Web design', 'Tilda'],
         image: {
             src: medexShot,
             alt: 'Medex League landing page: Skill based competition platform for doctors, with a Join the Contest button',
@@ -169,7 +179,8 @@ export const projects: Project[] = [
     },
     {
         title: 'Hue Glue',
-        url: 'https://narangi-design.github.io/hue-glue-game/',
+        site: 'https://narangi-design.github.io/hue-glue-game/',
+        siteLabel: 'Play the game',
         kind: 'Own product',
         role: 'game',
         descr: 'Color puzzle with perceptually even Oklab gradients and keyboard drag-and-drop.',
@@ -185,14 +196,14 @@ export const projects: Project[] = [
     },
     {
         title: 'Soyka NL',
-        url: 'https://www.soyka.nl/',
+        site: 'https://www.soyka.nl/',
         descr: 'Redesign for a human-rights non-profit',
         stack: ['UX', 'Wix'],
         placement: 'list',
     },
     {
         title: 'Keyboard Tester',
-        url: 'https://narangi-design.github.io/keyboard-tester/',
+        site: 'https://narangi-design.github.io/keyboard-tester/',
         descr: 'Web application to test your Win desktop keyboard.',
         stack: ['TypeScript', 'React', 'CSS', 'Jest'],
         placement: 'list',
@@ -201,22 +212,23 @@ export const projects: Project[] = [
 
 /** Projects that can be shown, optionally of one placement only */
 export function shownProjects(placement?: Project['placement']): ShownProject[] {
-    return projects.filter(
-        (p): p is ShownProject => Boolean(p.url) && (!placement || p.placement === placement)
-    )
+    return projects.flatMap(p => {
+        const url = p.caseStudy ?? p.site
+        return url && (!placement || p.placement === placement) ? [{ ...p, url }] : []
+    })
 }
 
 export const sections = {
     work: {
-        id: 'work',
-        navLabel: 'Work',
-        title: 'Work',
+        id: 'projects',
+        navLabel: 'Projects',
+        title: 'Projects',
         note: 'Client sites and own products',
     },
     workWithMe: {
-        id: 'work-with-me',
-        navLabel: 'Work with me',
-        title: 'Work with me',
+        id: 'hire-me',
+        navLabel: 'Hire me',
+        title: 'Hire me',
         note: 'One person instead of an agency',
     },
     about: {
@@ -250,6 +262,9 @@ export const offers: Offer[] = [
     },
 ]
 
+/** The button under the offers; the address comes from the profile */
+export const offersCtaLabel = 'Discuss your project'
+
 /** One line under the offers: the tools */
 export const offersNote = 'On code or no-code / low-code: WordPress, Webflow, Tilda, Wix — whatever fits the project.'
 
@@ -281,7 +296,7 @@ export const about: About = {
     ],
 }
 
-/** Closing block on phones, where the sidebar contacts have scrolled away */
+/** Closing block at the end of the page */
 export const contactCta = {
     title: 'Have a project?',
     buttonPrefix: 'Write to',

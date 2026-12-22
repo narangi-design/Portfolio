@@ -1,6 +1,7 @@
 import { el, append, link } from '../shared/dom'
-import { createProjectList, projectKicker, projectStack } from '../shared/project-list'
+import { createProjectList, projectKicker } from '../shared/project-list'
 import { createHomeSection } from './section'
+import { caseStudyLabel, siteLabel } from '../content'
 import type { ProjectImage, SectionMeta, ShownProject } from '../content'
 import './work.css'
 
@@ -16,28 +17,45 @@ function createImage(image: ProjectImage): HTMLElement {
     return img
 }
 
-function createDescription(project: ShownProject): HTMLElement | null {
-    const text = [project.descr, project.outcome].filter(Boolean).join(' ')
-    return text ? el('p', 'project-card_descr', text) : null
+/** Skills and technologies, one grey line */
+function createStack(stack: string[] | undefined): HTMLElement | null {
+    return stack?.length ? el('p', 'project-card_stack', stack.join(' · ')) : null
 }
 
-/** A project card: one link around everything, no links inside. Missing fields are left out. */
+/**
+ * A project card speaks through its preview, title and tags; the description lives in
+ * the case study or the list rows. Above the title: what kind of project it is. Under
+ * it: the skills and technologies, then buttons that say where each way out goes.
+ *
+ * Actions are buttons, one per destination: the case study, the live site, or both.
+ * The title is just a title. The preview is also clickable, since people click
+ * previews; it leads to the case study if there is one, otherwise to the site. It is
+ * skipped by keyboard and screen readers, for whom the first button is the same link.
+ */
 export function createProjectCard(project: ShownProject): HTMLElement {
     const featured = project.placement === 'featured'
     const kicker = projectKicker(project)
-    const stack = projectStack(project)
+
+    let media: HTMLElement | null = null
+    if (project.image) {
+        media = append(link(project.url, 'project-card_media'), createImage(project.image))
+        media.tabIndex = -1
+        media.setAttribute('aria-hidden', 'true')
+    }
+
+    const actions = el('div', 'project-card_actions')
+    if (project.caseStudy) actions.appendChild(link(project.caseStudy, 'cta-button', caseStudyLabel))
+    if (project.site) actions.appendChild(link(project.site, 'cta-button', project.siteLabel ?? siteLabel))
 
     const body = append(
         el('div', 'project-card_body'),
         kicker ? el('p', 'project-card_kicker', kicker) : null,
         el('h3', 'project-card_title', project.title),
-        createDescription(project),
-        stack ? el('p', 'project-card_stack', stack) : null,
-        featured && project.cta ? el('span', 'project-card_cta', project.cta) : null
+        createStack(project.stack),
+        actions.childElementCount ? actions : null
     )
 
-    const card = link(project.url, `project-card${featured ? ' project-card--featured' : ''}`)
-    return append(card, project.image ? createImage(project.image) : null, body)
+    return append(el('article', `project-card${featured ? ' project-card--featured' : ''}`), media, body)
 }
 
 export interface WorkContent {

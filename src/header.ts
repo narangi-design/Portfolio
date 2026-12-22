@@ -1,5 +1,7 @@
+import { createThemeToggle } from './shared/theme-toggle'
 import { el, append, link } from './shared/dom'
 import type { Profile } from './content'
+import { createName } from './name-dot'
 import './header.css'
 
 export interface NavItem {
@@ -28,10 +30,10 @@ function createSectionNav(items: NavItem[]): HTMLElement {
  */
 function createContacts(profile: Profile, className: string, emailLabel = profile.email): HTMLElement {
     const links = el('div', 'contacts_links')
-    for (const item of profile.links) links.appendChild(link(item.url, 'contacts_link', `${item.label} ↗`))
+    for (const item of profile.links) links.appendChild(link(item.url, 'contacts_link', item.label))
     const email = link(`mailto:${profile.email}`, 'contacts_email', emailLabel)
     if (emailLabel !== profile.email) email.title = profile.email
-    return append(el('div', `contacts ${className}`), email, links)
+    return append(el('div', `contacts ${className}`), email, links, createThemeToggle())
 }
 
 /**
@@ -50,7 +52,7 @@ export function createProfileSidebar(profile: Profile, navItems: NavItem[]): HTM
         el('p', 'profile_site', profile.site),
         append(
             el('div', 'profile_intro'),
-            el('h1', 'profile_name', profile.name),
+            createName(profile.name, 'profile_name'),
             el('p', 'profile_tagline', profile.tagline),
             status
         )
@@ -82,7 +84,7 @@ export function createCompactHeader(profile: Profile, navItems: NavItem[], optio
 
     return append(
         header,
-        options.backLink ? link(options.backLink.href, 'back-link', `← ${options.backLink.label}`) : null,
+        options.backLink ? link(options.backLink.href, 'back-link', options.backLink.label) : null,
         createMainNav(navItems),
         createContacts(profile, 'site-header_contacts', 'Email')
     )

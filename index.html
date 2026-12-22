@@ -4,6 +4,9 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="color-scheme" content="dark light">
+    <!-- Theme before the first paint: the saved choice, else the system setting (shared/theme-toggle.ts) -->
+    <script>(function () { var t; try { t = localStorage.getItem('theme') } catch (e) {} if (t !== 'light' && t !== 'dark') t = matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark'; document.documentElement.dataset.theme = t })()</script>
     <title>Front-end Developer Daria Riabova | Portfolio</title>
     <meta name="description" content="Front-end developer portfolio. TypeScript, React, CSS, web-builders." />
     <meta name="author" content="Daria Riabova" />

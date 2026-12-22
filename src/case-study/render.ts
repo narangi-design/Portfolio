@@ -12,6 +12,7 @@ import { createNext } from './components/next'
 import { createMoreProjects } from './components/more-projects'
 import { profile, shownProjects } from '../content'
 import { shiftTheme } from './theme-shift'
+import '../styles/fonts.css'
 import type { CaseStudy } from './types'
 
 /** On phones the section nav is a horizontal row: keep the active link in view without moving the page */
@@ -38,7 +39,7 @@ export function renderCaseStudy(main: HTMLElement, data: CaseStudy): void {
         createCaseSection(sections.decisions, createDecisions(data.decisions)),
         createCaseSection(sections.tech, createUnderTheHood(data.underTheHood)),
         createCaseSection(sections.next, createNext(data.next)),
-        createMoreProjects('More projects', shownProjects().filter(p => p.url !== data.url))
+        createMoreProjects('More projects', shownProjects().filter(p => p.caseStudy !== data.url))
     )
     main.appendChild(page)
 
@@ -46,7 +47,7 @@ export function renderCaseStudy(main: HTMLElement, data: CaseStudy): void {
     const header = createCompactHeader(
         profile,
         navSections.map(s => ({ label: s.navLabel, href: `#${s.id}` })),
-        { backLink: { label: 'All projects', href: '/#work' }, sectionNavOnMobile: true }
+        { backLink: { label: 'All projects', href: '/#projects' }, sectionNavOnMobile: true }
     )
     document.body.prepend(header)
 

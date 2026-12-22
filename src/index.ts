@@ -4,8 +4,9 @@ import { createWorkWithMeSection } from './home/work-with-me'
 import { createAboutSection } from './home/about'
 import { createContactCta } from './home/contact'
 import { observeSections } from './shared/section-observer'
-import { about, contactCta, offers, offersNote, otherProjectsTitle, profile, sections, shownProjects } from './content'
+import { about, contactCta, offers, offersCtaLabel, offersNote, otherProjectsTitle, profile, sections, shownProjects } from './content'
 import './home/home.css'
+import './styles/fonts.css'
 
 window.addEventListener('DOMContentLoaded', () => {
     document.body.classList.add('home')
@@ -18,7 +19,10 @@ window.addEventListener('DOMContentLoaded', () => {
             otherTitle: otherProjectsTitle,
             other: shownProjects('list'),
         }),
-        createWorkWithMeSection(sections.workWithMe, offers, offersNote),
+        createWorkWithMeSection(sections.workWithMe, offers, offersNote, {
+            label: offersCtaLabel,
+            href: `mailto:${profile.email}`,
+        }),
         createAboutSection(sections.about, about),
         createContactCta(profile, contactCta.title, contactCta.buttonPrefix)
     )
@@ -27,7 +31,7 @@ window.addEventListener('DOMContentLoaded', () => {
     document.body.prepend(createProfileSidebar(profile, navItems))
 
     const links = document.querySelectorAll<HTMLAnchorElement>('.section-nav_link')
-    // The page opens on Work, before the observer has seen a section cross its band
+    // The page opens on Projects, before the observer has seen a section cross its band
     links[0]?.classList.add('is-active')
     observeSections({
         root: null,
