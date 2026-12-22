@@ -1,0 +1,32 @@
+/*
+ * Fonts loaded from packages (imported by each page's entry, so Vite resolves them).
+ *
+ * Boldonse is drawn very large for its size (capitals are 1.19 of the font size, Jura's
+ * were 0.68) and its glyphs overflow any normal line, so lines stuck together. It is
+ * scaled down here, and its ascent and descent are set to what the glyphs really use:
+ * a line-height of 1.25 or more then keeps lines apart. One weight only: no faux bold.
+ */
+@font-face {
+  font-family: 'Boldonse Site';
+  src:
+    url('@fontsource/boldonse/files/boldonse-latin-400-normal.woff2') format('woff2'),
+    url('@fontsource/boldonse/files/boldonse-latin-400-normal.woff') format('woff');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+  size-adjust: 85%;
+  ascent-override: 125%;
+  descent-override: 32%;
+  line-gap-override: 0%;
+}
+
+/* Bold Noto Sans for the small expressive parts: menus, buttons, the site label, short list titles */
+@font-face {
+  font-family: 'Noto Sans';
+  src:
+    url('@fontsource/noto-sans/files/noto-sans-latin-700-normal.woff2') format('woff2'),
+    url('@fontsource/noto-sans/files/noto-sans-latin-700-normal.woff') format('woff');
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}

@@ -34,8 +34,9 @@ function createHighlight(value: string, text: string): HTMLElement {
 /** How the bot grew, closing the statement card: the hand-run cycle, then what replaced it */
 function createGrowth(growth: CaseProblem['growth']): HTMLElement {
     const list = el('div', 'problem_growth')
-    for (const stage of growth) {
-        list.appendChild(append(el('div', 'problem_stage'), createEyebrow(stage.label), el('p', '', stage.text)))
+    for (const [i, stage] of growth.entries()) {
+        // The MVP is the turning point of the story, so it is the one framed
+        list.appendChild(append(el('div', i === 0 ? 'problem_stage problem_stage--framed' : 'problem_stage'), createEyebrow(stage.label), el('p', '', stage.text)))
     }
     return list
 }

@@ -23,8 +23,6 @@
   gap: var(--space-xxs);
   padding: var(--space-xs) var(--space-s);
   border: var(--border-width-m) solid var(--color-border-strong);
-  border-radius: var(--radius-s);
-  background-color: var(--color-surface-alt);
   text-align: center;
 }
 
@@ -32,12 +30,10 @@
   font-size: var(--text-heading);
 }
 
+/* The core entity: a heavier box, not a colour */
 .data-model_entity--core {
-  border-color: var(--interactive-default);
-}
-
-.data-model_entity--core h4 {
-  color: var(--interactive-default);
+  border-width: 0.1875rem;
+  border-color: var(--color-text-primary);
 }
 
 .data-model_details,

@@ -1,108 +1,91 @@
-import githubIcon from './assets/img/social-links/github.svg?raw'
-import linkedinIcon from './assets/img/social-links/linkedin.svg?raw'
-import emailIcon from './assets/img/social-links/email.svg?raw'
-
-interface SocialLinkDefinition {
-    title: string
-    url: string
-    icon: string
-}
-
-function createSocialLinksNav(): HTMLElement {
-    const links: SocialLinkDefinition[] = [
-        {
-            title: 'GitHub',
-            url: 'https://github.com/narangi-design',
-            icon: githubIcon,
-        },
-        {
-            title: 'LinkedIn',
-            url: 'https://www.linkedin.com/in/narangi/',
-            icon: linkedinIcon,
-        },
-        {
-            title: 'E-mail',
-            url: 'mailto: dg.riabova@gmail.com',
-            icon: emailIcon
-        }
-    ]
-
-    const nav = document.createElement('nav')
-    nav.className = 'social-links-nav'
-    nav.setAttribute('aria-label', 'Social links')
-
-    links.forEach(link => {
-        nav.appendChild(createSocialLink(link))
-    })
-
-    return nav
-}
-
-function createSocialLink(link: SocialLinkDefinition): HTMLElement {
-    const a = document.createElement('a')
-    a.className = 'social-link'
-    a.href = link.url
-    a.target = '_blank'
-    a.rel = 'noopener noreferrer'
-    a.setAttribute('aria-label', link.title)
-    a.title = link.title
-
-    a.innerHTML = `
-        <span class="social-link_icon" aria-hidden="true">
-            ${link.icon}
-        </span>
-        <span class="social-link_label">
-            ${a.title}
-        </span>
-    `
-
-    return a
-}
+import { createThemeToggle } from './shared/theme-toggle'
+import { el, append, link } from './shared/dom'
+import type { Profile } from './content'
+import { createName } from './name-dot'
+import './header.css'
 
 export interface NavItem {
     label: string
     href: string
 }
 
-function createMainNav(items: NavItem[]): HTMLElement {
-    const nav = document.createElement('nav')
-    nav.className = 'main-nav'
-    nav.setAttribute('aria-label', 'Main navigation')
+/* ---------- Wide profile: the home page sidebar ---------- */
 
-    items.forEach(item => {
-        const a = document.createElement('a')
-        a.className = 'main-nav_link'
-        a.href = item.href
-        a.textContent = item.label
+function createSectionNav(items: NavItem[]): HTMLElement {
+    const nav = el('nav', 'section-nav')
+    nav.setAttribute('aria-label', 'Sections')
+    for (const item of items) {
+        const a = link(item.href, 'section-nav_link')
+        const bar = el('span', 'section-nav_bar')
+        bar.setAttribute('aria-hidden', 'true')
+        append(a, bar, document.createTextNode(item.label))
         nav.appendChild(a)
-    })
-
+    }
     return nav
 }
 
-export interface HeaderOptions {
+/**
+ * Email first and in the accent colour, then the profiles. Shared by both sidebars;
+ * the compact one has no room for the address, so it passes a short label.
+ */
+function createContacts(profile: Profile, className: string, emailLabel = profile.email): HTMLElement {
+    const links = el('div', 'contacts_links')
+    for (const item of profile.links) links.appendChild(link(item.url, 'contacts_link', item.label))
+    const email = link(`mailto:${profile.email}`, 'contacts_email', emailLabel)
+    if (emailLabel !== profile.email) email.title = profile.email
+    return append(el('div', `contacts ${className}`), email, links, createThemeToggle())
+}
+
+/**
+ * Home page: who this is, where you are, how to get in touch. A sticky column on
+ * desktop. On phones the wrapper dissolves (display: contents) so the section nav
+ * can stick to the top of the page as a tab bar, under a static profile block.
+ */
+export function createProfileSidebar(profile: Profile, navItems: NavItem[]): HTMLElement {
+    const status = el('p', 'profile_status')
+    const dot = el('span', 'profile_dot')
+    dot.setAttribute('aria-hidden', 'true')
+    append(status, dot, document.createTextNode(profile.availability))
+
+    const header = append(
+        el('header', 'profile'),
+        el('p', 'profile_site', profile.site),
+        append(
+            el('div', 'profile_intro'),
+            createName(profile.name, 'profile_name'),
+            el('p', 'profile_tagline', profile.tagline),
+            status
+        )
+    )
+
+    return append(el('div', 'sidebar'), header, createSectionNav(navItems), createContacts(profile, 'profile_contacts'))
+}
+
+/* ---------- Compact: the narrow case study sidebar ---------- */
+
+function createMainNav(items: NavItem[]): HTMLElement {
+    const nav = el('nav', 'main-nav')
+    nav.setAttribute('aria-label', 'Main navigation')
+    for (const item of items) nav.appendChild(link(item.href, 'main-nav_link', item.label))
+    return nav
+}
+
+export interface CompactHeaderOptions {
     /** A link back up the site, shown above the main nav (e.g. from a case study to all projects) */
     backLink?: NavItem
     /** On phones, keep the section links as a sticky scrollable row under the top bar */
     sectionNavOnMobile?: boolean
 }
 
-function createBackLink(item: NavItem): HTMLElement {
-    const a = document.createElement('a')
-    a.className = 'back-link'
-    a.href = item.href
-    a.textContent = `← ${item.label}`
-    return a
-}
-
-export default function insertHeader(navItems: NavItem[], options: HeaderOptions = {}): void {
-    const header = document.createElement('header')
-    header.className = 'site-header'
+/** Case studies: a way back, the page's sections and the contacts, in a narrow sticky column */
+export function createCompactHeader(profile: Profile, navItems: NavItem[], options: CompactHeaderOptions = {}): HTMLElement {
+    const header = el('header', 'site-header')
     if (options.sectionNavOnMobile) header.classList.add('site-header--sections')
 
-    header.appendChild(createSocialLinksNav())
-    if (options.backLink) header.appendChild(createBackLink(options.backLink))
-    header.appendChild(createMainNav(navItems))
-
-    document.body.insertAdjacentElement('afterbegin', header)
+    return append(
+        header,
+        options.backLink ? link(options.backLink.href, 'back-link', options.backLink.label) : null,
+        createMainNav(navItems),
+        createContacts(profile, 'site-header_contacts', 'Email')
+    )
 }

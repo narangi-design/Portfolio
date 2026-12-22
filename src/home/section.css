@@ -1,0 +1,52 @@
+.home-section {
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
+  scroll-margin-top: var(--content-padding-top);
+}
+
+/* The note sits right under the heading, where the eye already is */
+.home-section_head {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-xs);
+}
+
+/* Section titles carry the second colour: decoration, never a link */
+.home-section_title {
+  font-size: 2.75rem;
+  font-weight: var(--font-weight-semibold);
+  line-height: 1.25;
+  color: var(--color-decor);
+}
+
+.home-section_note {
+  font-size: 1.125rem;
+  line-height: 1.5;
+  color: var(--color-text-body);
+}
+
+/* Phones: anchors land below the sticky tabs */
+@media (max-width: 48rem) {
+  .home-section {
+    gap: 1.25rem;
+    scroll-margin-top: calc(var(--tabs-height) + var(--space-m));
+  }
+
+  .home-section_title {
+    font-size: 2.125rem;
+  }
+}
+
+/* Small headings inside a section ("Other projects") */
+.home-subtitle {
+  font-size: 1.375rem;
+  font-weight: var(--font-weight-semibold);
+  line-height: 1.3;
+}
+
+@media (max-width: 48rem) {
+  .home-subtitle {
+    font-size: 1.25rem;
+  }
+}

@@ -7,7 +7,7 @@ export function createDecisions(decisions: CaseDecisions): HTMLElement {
     const major = el('div', 'decisions_major')
     decisions.major.forEach((d, i) => {
         major.appendChild(
-            createCard(`case-card--raised${i === 0 ? ' case-card--accent' : ''}`, el('h3', 'case-card_title', d.title), el('p', '', d.text))
+            createCard(`case-card--raised${i === 0 ? ' case-card--framed' : ''}`, el('h3', 'case-card_title', d.title), el('p', '', d.text))
         )
     })
 

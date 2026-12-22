@@ -38,12 +38,13 @@
 }
 
 .arch_node--accent {
-  border-color: var(--interactive-default);
+  border-width: 0.1875rem;
+  border-color: var(--color-text-primary);
 }
 
 .arch_arrow {
   font-size: var(--text-subtitle);
-  color: var(--interactive-default);
+  color: var(--color-text-secondary);
 }
 
 @media (max-width: 40rem) {

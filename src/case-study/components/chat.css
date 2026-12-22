@@ -39,7 +39,7 @@
 .chat_message--member {
   display: block;
   align-self: flex-end;
-  border-radius: 0.75rem 0.75rem 0.25rem 0.75rem;
+  border-radius: 0;
   background-color: var(--club-wine);
   color: #ffffff;
 }
@@ -64,7 +64,7 @@
 .chat_message--bot {
   align-self: flex-start;
   border: var(--border-width-s) solid var(--club-linen-light);
-  border-radius: 0.75rem 0.75rem 0.75rem 0.25rem;
+  border-radius: 0;
   background-color: #ffffff;
   color: var(--club-wine-dark);
 }

@@ -12,12 +12,23 @@
   --color-8: #394857;
   --color-9: #2f3c49;
   --color-10: #26313c;
+  /* Deep surfaces: darker than the scale above, so the page reads near black */
+  --color-deep-1: #3a424b;
+  --color-deep-2: #2d343c;
+  --color-deep-3: #232a31;
+  --color-deep-4: #1c2228;
+  --color-deep-5: #161b20;
+  --color-sidebar: #111519;
+  /* Meta text and labels: passes AA on cards and image placeholders, unlike --color-3 */
+  --color-meta: #a9b7c4;
 
   /* Brand colors */
 
   --color-primary: #ffc635;
   --color-primary-hover: #ffe299;
   --color-primary-active: #c18a00;
+  /* The second colour: grey-blue, for character only, never for what you can click */
+  --color-secondary: #8fb0d0;
 
   --color-success: #00dc33;
   --color-warning: #dc7900;
@@ -26,12 +37,16 @@
 
   /* Typo */
 
-  --font-family-heading: 'Jura', sans-serif;
+  --font-family-heading: 'Boldonse Site', sans-serif;
+  /* Small expressive parts (menus, buttons, labels, short list titles), always bold */
+  --font-family-accent: 'Noto Sans', sans-serif;
   --font-family-body: 'Noto Sans', sans-serif;
 
   --font-weight-regular: 400;
   --font-weight-medium: 500;
-  --font-weight-bold: 900;
+  --font-weight-semibold: 600;
+  /* Boldonse has a single weight, and it is already bold */
+  --font-weight-bold: 400;
 
   /* Scales with both viewport width and height so the hero stays compact on short screens */
   --text-display: clamp(2.2rem, min(4.5vw, 7vh), 4rem);
@@ -58,11 +73,11 @@
 
   /* Radius */
 
-  --radius-xs: 0.25rem;
-  --radius-s: 0.5rem;
-  --radius-m: 1rem;
-  --radius-l: 1.5rem;
-  --radius-xl: 2rem;
+  --radius-xs: 0;
+  --radius-s: 0;
+  --radius-m: 0;
+  --radius-l: 0;
+  --radius-xl: 0;
 
   /* Borders */
 
@@ -85,41 +100,67 @@
 
 :root,
 :root[data-theme='dark'] {
-  --color-background: var(--color-10);
-  --color-background-alt: var(--color-9);
+  --color-background: var(--color-deep-5);
+  --color-background-alt: var(--color-deep-4);
 
-  --color-surface: var(--color-9);
-  --color-surface-alt: var(--color-8);
-  --color-surface-elevated: var(--color-6);
+  --color-surface: var(--color-deep-4);
+  --color-surface-alt: var(--color-deep-3);
+  --color-surface-elevated: var(--color-deep-1);
 
-  --color-border: var(--color-4);
+  --color-border: #555e68;
   --color-border-strong: var(--color-3);
 
   --color-text-primary: var(--color-1);
   --color-text-secondary: var(--color-3);
   --color-text-inverse: var(--color-10);
 
+  /* Home page: sidebar, body copy, labels, thin rules */
+  --color-background-sidebar: var(--color-sidebar);
+  --color-text-body: var(--color-2);
+  --color-text-meta: var(--color-meta);
+  --color-divider: var(--color-deep-2);
+  /* Decoration in the second colour: labels, the name's dot, the corner light */
+  --color-decor: var(--color-secondary);
+  --decor-light: rgb(143 176 208 / 0.14);
+
   --focus-outline-color: var(--color-primary);
 }
 
-/* Light theme */
+/*
+ * Light theme: the same grey-blue family on a pale ground. The link yellow and the
+ * grey-blue are darkened so text in them passes AA (4.5:1) on the light surfaces.
+ * Applied by data-theme on <html> (shared/theme-toggle.ts), set before the first paint.
+ */
 
 :root[data-theme='light'] {
-  --color-background: var(--color-0);
-  --color-background-alt: var(--color-1);
+  --color-background: #f4f6f8;
+  --color-background-alt: #e9edf1;
 
-  --color-surface: var(--color-1);
-  --color-surface-alt: var(--color-2);
-  --color-surface-elevated: var(--color-0);
+  --color-surface: #e9edf1;
+  --color-surface-alt: #dde3e9;
+  --color-surface-elevated: #c3ccd5;
 
-  --color-border: var(--color-3);
-  --color-border-strong: var(--color-4);
+  --color-border: #8a99a8;
+  --color-border-strong: #6b7c8c;
 
-  --color-text-primary: var(--color-10);
-  --color-text-secondary: var(--color-6);
-  --color-text-inverse: var(--color-0);
+  --color-text-primary: #161b20;
+  --color-text-secondary: #55687a;
+  --color-text-inverse: #f4f6f8;
 
-  --focus-outline-color: var(--color-primary);
+  --color-background-sidebar: #e6ebf0;
+  --color-text-body: #36434f;
+  /* Neutral grey, so meta lines don't blur into the grey-blue labels above them */
+  --color-text-meta: #5d646c;
+  --color-divider: #d3dae1;
+
+  --color-decor: #44698f;
+  --decor-light: rgb(68 105 143 / 0.12);
+  --color-success: #0f8a2d;
+
+  --interactive-default: #8a5f00;
+  --interactive-hover: #5f4100;
+  --interactive-active: #4a3300;
+  --focus-outline-color: #8a5f00;
 }
 
 /* Layout tokens */
@@ -129,6 +170,14 @@
   --mobile-bar-height: 4rem;
   --mobile-section-nav-height: 2.75rem;
   --layout-padding: var(--space-l);
+
+  /* Home page: profile sidebar and content column */
+  --sidebar-width: clamp(15rem, 24vw, 21.25rem);
+  --sidebar-padding: clamp(1.5rem, 3.4vw, 3rem);
+  --content-padding-x: clamp(1.5rem, 4.4vw, 4rem);
+  --content-padding-top: 3.5rem;
+  --section-space: clamp(4.5rem, 8.4vw, 7.5rem);
+  --tabs-height: 3rem;
 }
 
 /* Interactive tokens */
@@ -156,17 +205,6 @@
 }
 
 /* Fonts */
-
-/* Jura (variable, wght 300–700) */
-@font-face {
-  font-family: 'Jura';
-  src:
-    url('/src/assets/fonts/Jura/Jura-VariableFont_wght.woff2') format('woff2'),
-    url('/src/assets/fonts/Jura/Jura-VariableFont_wght.woff') format('woff'),
-    url('/src/assets/fonts/Jura/Jura-VariableFont_wght.ttf') format('truetype');
-  font-weight: 300 700;
-  font-style: normal;
-}
 
 /* Noto Sans Medium */
 @font-face {

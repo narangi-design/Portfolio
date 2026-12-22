@@ -1,0 +1,224 @@
+.work-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 4rem 2.5rem;
+}
+
+@media (max-width: 64rem) {
+  .work-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+/* No panel: the screenshot gives the card its shape, the text sits right under it */
+.project-card {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  border-radius: var(--radius-xs);
+  color: var(--color-text-primary);
+}
+
+.project-card_image {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 10;
+  object-fit: cover;
+  object-position: top left;
+  border-radius: var(--radius-xs);
+  background-color: var(--color-surface-alt);
+  /* A hairline edge, plus a zero-size shadow so the hover one grows out of it */
+  box-shadow:
+    0 0 0 1px color-mix(in srgb, var(--color-text-primary) 8%, transparent),
+    0 0 0 0 var(--interactive-default);
+  transition:
+    box-shadow var(--transition-fast),
+    transform var(--transition-fast);
+}
+
+/* Hover and keyboard focus: a hard, solid accent shadow, the image shifts up and left onto it */
+.project-card_media:hover .project-card_image {
+  box-shadow:
+    0 0 0 1px var(--interactive-default),
+    0.5rem 0.5rem 0 0 var(--interactive-default);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .project-card_media:hover .project-card_image {
+    transform: translate(-0.25rem, -0.25rem);
+  }
+}
+
+/*
+ * Spacing by meaning, not one gap for all: the label sits close to its title, the stack
+ * a little further, the buttons further still (their own padding adds the rest)
+ */
+.project-card_body {
+  display: flex;
+  flex-direction: column;
+}
+
+/*
+ * Grid cards: the button goes to the right of the text, level with the stack line, so the
+ * card ends at the text and the gap to the next row reads clearly as a break. Back under
+ * the text when the card is too narrow for both
+ */
+.project-card:not(.project-card--featured) {
+  container-type: inline-size;
+}
+
+@container (min-width: 20rem) {
+  .project-card_body {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    column-gap: 1.5rem;
+  }
+
+  .project-card_body > * {
+    grid-column: 1;
+  }
+
+  /* The label and title take the full width; only the stack line shares its row with the button */
+  .project-card_body > :is(.project-card_kicker, .project-card_title) {
+    grid-column: 1 / -1;
+  }
+
+  .project-card_body > .project-card_actions {
+    grid-column: 2;
+    grid-row: 1 / span 3;
+    align-self: end;
+    margin-top: 0;
+  }
+
+  /* With a stack line, sit on its baseline */
+  .project-card_stack + .project-card_actions {
+    grid-row: 3;
+    align-self: last baseline;
+  }
+}
+
+.project-card_kicker {
+  margin-bottom: 0.375rem;
+}
+
+.project-card_stack {
+  margin-top: 0.5rem;
+}
+
+.project-card_actions {
+  margin-top: 0.5rem;
+}
+
+.project-card_title {
+  font-size: 1.5rem;
+  font-weight: var(--font-weight-semibold);
+  line-height: 1.25;
+}
+
+.project-card_kicker {
+  font-size: 0.8125rem;
+  letter-spacing: 0.08em;
+  line-height: 1.4;
+  text-transform: uppercase;
+  color: var(--color-decor);
+}
+
+/* Skills and technologies: a quiet grey line, no frames */
+.project-card_stack {
+  font-size: var(--text-caption);
+  line-height: 1.5;
+  color: var(--color-text-meta);
+}
+
+/* The preview is an image link: no underline of its own */
+.project-card_media:hover {
+  text-decoration: none;
+}
+
+.project-card_media {
+  display: block;
+}
+
+.project-card_actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 1.5rem;
+}
+
+/* The wide card: screenshot on the left, text on the right; stacks when there's no room */
+.project-card--featured {
+  grid-column: 1 / -1;
+  flex-direction: row;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 2.5rem;
+}
+
+.project-card--featured .project-card_media {
+  flex: 1 1 23.75rem;
+  min-width: 0;
+}
+
+.project-card--featured .project-card_body {
+  flex: 1 1 17.5rem;
+}
+
+.project-card--featured .project-card_title {
+  font-size: 1.875rem;
+}
+
+
+.work-other {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  margin-top: var(--space-s);
+}
+
+@media (max-width: 48rem) {
+  .work-grid {
+    gap: 2.5rem;
+  }
+
+  .project-card,
+  .project-card--featured {
+    gap: 0.875rem;
+  }
+
+  .project-card--featured {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .project-card--featured .project-card_media {
+    flex: none;
+    width: 100%;
+  }
+
+
+
+  .project-card--featured .project-card_body {
+    flex: none;
+  }
+
+  .project-card_body {
+    gap: 0.375rem;
+  }
+
+
+  .project-card_title {
+    font-size: 1.375rem;
+  }
+
+  .project-card--featured .project-card_title {
+    font-size: 1.5rem;
+  }
+
+
+
+  .work-other {
+    gap: var(--space-xxs);
+    margin-top: 0.75rem;
+  }
+}

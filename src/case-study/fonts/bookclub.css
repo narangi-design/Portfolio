@@ -1,6 +1,7 @@
 /*
  * The club's fonts for the page theme, scaled to the site's fonts by average width
- * (measured on this page's text): Nunito Sans to Noto Sans, Brygada 1918 to Jura.
+ * (measured on this page's headings): Nunito Sans to Noto Sans, Brygada 1918 to the
+ * scaled Boldonse (styles/fonts.css).
  * Lines then break in almost the same places, so the theme shift doesn't reflow
  * the page and the text seems to change in place. The chat demos keep the
  * unscaled 'Nunito Sans' so they look like the real club app.
@@ -47,5 +48,5 @@
   font-weight: 700;
   font-style: normal;
   font-display: swap;
-  size-adjust: 109.3%;
+  size-adjust: 106%;
 }

@@ -4,6 +4,9 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="color-scheme" content="dark light">
+    <!-- Theme before the first paint: the saved choice, else the system setting (shared/theme-toggle.ts) -->
+    <script>(function () { var t; try { t = localStorage.getItem('theme') } catch (e) {} if (t !== 'light' && t !== 'dark') t = matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark'; document.documentElement.dataset.theme = t })()</script>
     <title>Book Club Platform — case study | Daria Riabova</title>
     <meta name="description"
         content="Case study: a Telegram bot and a web app that run a reading club from nomination to discussion." />
@@ -20,8 +23,6 @@
 
     <link rel="stylesheet" href="/src/styles/variables.css">
     <link rel="stylesheet" href="/src/styles/index.css">
-    <link rel="stylesheet" href="/src/styles/header.css">
-    <link rel="stylesheet" href="/src/styles/snippets.css">
     <link rel="stylesheet" href="/src/styles/case-study.css">
     <script type="module" src="/src/case-study/pages/book-club.ts"></script>
 </head>
