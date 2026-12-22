@@ -7,6 +7,7 @@
 /* No numbers: the intro alone, at a comfortable line length */
 .case-hero--solo {
   grid-template-columns: minmax(0, 46rem);
+  padding-bottom: var(--space-m);
 }
 
 @media (max-width: 56rem) {

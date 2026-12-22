@@ -25,9 +25,6 @@ export const rescapeAi: UxCaseStudy = {
         eyebrow: 'Case study · Client project',
         title: 'Rescape AI',
         lead: 'A UX review and redesign of the Crop and Mask menus in an AI service that redesigns outdoor spaces from a photo, on mobile and desktop.',
-        links: {
-            primary: { label: 'Live site', url: 'https://rescapeai.com/' },
-        },
     },
 
     role: {
