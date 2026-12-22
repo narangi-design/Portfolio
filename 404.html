@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="color-scheme" content="dark light">
+    <!-- Theme before the first paint: the saved choice, else the system setting (shared/theme-toggle.ts) -->
+    <script>(function () { var t; try { t = localStorage.getItem('theme') } catch (e) {} if (t !== 'light' && t !== 'dark') t = matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark'; document.documentElement.dataset.theme = t })()</script>
+    <title>Page not found | Daria Riabova</title>
+    <meta name="robots" content="noindex">
+    <link rel="icon" href="/src/assets/img/favicon.ico" sizes="any" />
+    <link rel="stylesheet" href="/src/styles/variables.css">
+    <link rel="stylesheet" href="/src/styles/index.css">
+    <script type="module" src="/src/not-found.ts"></script>
+</head>
+
+<body class="not-found">
+    <main class="not-found_main">
+        <p class="not-found_site">narangi.design</p>
+        <p class="not-found_code" aria-hidden="true">404</p>
+        <h1 class="not-found_title">Page not found</h1>
+        <p class="not-found_text">The address may have a typo, or the page has moved.</p>
+        <nav class="not-found_links" aria-label="Where to go">
+            <a class="cta-button" href="/#projects">See the projects</a>
+            <a class="cta-button" href="/">Home page</a>
+        </nav>
+    </main>
+</body>
+
+</html>

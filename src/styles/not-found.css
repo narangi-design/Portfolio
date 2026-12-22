@@ -1,0 +1,68 @@
+/* 404 page: the home page's ground (grain, corner light), one column in the middle */
+.not-found {
+  min-height: 100vh;
+  background-image: var(--grain);
+}
+
+.not-found::before {
+  content: '';
+  position: fixed;
+  top: -16rem;
+  left: -24rem;
+  width: 48rem;
+  height: 40rem;
+  background: radial-gradient(closest-side, var(--decor-light), transparent);
+  pointer-events: none;
+}
+
+.not-found_main {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+  gap: var(--space-s);
+  width: 100%;
+  max-width: 40rem;
+  min-height: 100vh;
+  margin-inline: auto;
+  padding: var(--layout-padding);
+}
+
+.not-found_site {
+  font-family: var(--font-family-accent);
+  font-size: var(--text-caption);
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--color-decor);
+  margin-bottom: var(--space-s);
+}
+
+/* The number is the picture: very large, in the decor colour */
+.not-found_code {
+  font-family: var(--font-family-heading);
+  font-size: clamp(6rem, 22vw, 12rem);
+  line-height: 1.15;
+  letter-spacing: 0.03em;
+  color: var(--color-decor);
+}
+
+.not-found_title {
+  font-size: clamp(1.75rem, 4vw, 2.5rem);
+  line-height: 1.25;
+}
+
+.not-found_text {
+  font-size: var(--text-lead, 1.125rem);
+  color: var(--color-text-body);
+}
+
+.not-found_links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 1.5rem;
+  margin-top: var(--space-xs);
+  /* The buttons' dots hang in the margin, so their text lines up with the column */
+  margin-left: -0.75rem;
+}
