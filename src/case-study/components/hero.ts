@@ -15,7 +15,7 @@ export function createStatList(stats: Stat[], className = ''): HTMLElement {
     return list
 }
 
-function createLinks(links: CaseHero['links']): HTMLElement {
+function createLinks(links: NonNullable<CaseHero['links']>): HTMLElement {
     const row = el('div', 'case-hero_links')
     const primary = el('a', 'cta-button', links.primary.label)
     primary.href = links.primary.url
@@ -38,7 +38,7 @@ export function createCaseHero(hero: CaseHero): HTMLElement {
         createEyebrow(hero.eyebrow),
         el('h1', 'case-hero_title', hero.title),
         el('p', 'case-hero_lead', hero.lead),
-        createLinks(hero.links)
+        hero.links ? createLinks(hero.links) : null
     )
 
     if (hero.note) {

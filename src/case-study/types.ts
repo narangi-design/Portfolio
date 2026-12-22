@@ -20,7 +20,8 @@ export interface CaseHero {
     eyebrow: string
     title: string
     lead: string
-    links: { primary: CaseLink; secondary?: CaseLink }
+    /** Live site, code; left out when there is nothing a visitor could use */
+    links?: { primary: CaseLink; secondary?: CaseLink }
     note?: { icon: IconName; text: string }
     /** Key numbers beside the intro; leave out when there are none worth showing */
     stats?: Stat[]
