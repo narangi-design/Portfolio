@@ -12,6 +12,28 @@
   --case-media-dim: 1;
 }
 
+/* The same grain as on the home page, over whatever colours the theme sets */
+.case-page {
+  background-image: var(--grain);
+}
+
+/* The home page's corner light; the theme recolours it */
+.case-page::before {
+  content: '';
+  position: fixed;
+  top: -16rem;
+  left: -24rem;
+  width: 48rem;
+  height: 40rem;
+  background: radial-gradient(closest-side, var(--case-light, var(--decor-light)), transparent);
+  pointer-events: none;
+  z-index: 0;
+}
+
+.case-page main {
+  z-index: 1;
+}
+
 .case-page main {
   display: flex;
   flex-direction: column;
@@ -27,6 +49,8 @@
   gap: var(--case-section-space);
   width: 100%;
   max-width: var(--case-width);
+  /* Big monitors: centred in the space beside the menu, not pressed against it */
+  margin-inline: auto;
   padding-bottom: var(--space-l);
 }
 
@@ -64,7 +88,7 @@
 }
 
 .case-section_title {
-  color: var(--interactive-default);
+  color: var(--color-text-primary);
 }
 
 /* Groups within a section, spaced apart */
@@ -94,7 +118,7 @@
   font-weight: var(--font-weight-medium);
   letter-spacing: 0.1em;
   text-transform: uppercase;
-  color: var(--interactive-default);
+  color: var(--color-text-secondary);
 }
 
 .case-eyebrow--muted {
@@ -104,27 +128,24 @@
 .case-icon {
   width: 1.5rem;
   height: 1.5rem;
-  color: var(--interactive-default);
+  color: var(--color-text-secondary);
 }
 
-/* Cards: the site's info-block surface, one step raised for the busier blocks */
-
+/*
+ * Cards: no panels, as on the home page. A block starts under a hairline; side by side
+ * they read as columns. The accent card gets a heavier line, not a colour: yellow is
+ * kept for what you can click.
+ */
 .case-card {
   display: flex;
   flex-direction: column;
   gap: var(--space-xs);
+}
+
+/* Exhibits (what the page shows rather than tells) sit in a frame; plain text stands on space alone */
+.case-card--framed {
   padding: var(--space-m);
-  border-radius: var(--radius-xs);
-  background-color: var(--color-background-alt);
-}
-
-.case-card--raised {
-  background-color: var(--color-surface-alt);
-}
-
-.case-card--accent {
-  outline: var(--border-width-m) solid var(--interactive-default);
-  outline-offset: calc(var(--border-width-m) * -1);
+  border: var(--border-width-s) solid var(--color-border);
 }
 
 .case-card_title {
@@ -141,8 +162,8 @@
   display: block;
   width: 100%;
   height: auto;
-  border-radius: var(--radius-xs);
   filter: brightness(var(--case-media-dim));
+  box-shadow: 0 0 0 1px color-mix(in srgb, var(--color-text-primary) 8%, transparent);
 }
 
 .case-figure figcaption {
@@ -151,21 +172,21 @@
   color: var(--color-text-secondary);
 }
 
+/* Skills and tools: one grey line with dots between, no plates (as on the home cards) */
 .tech-labels {
   display: flex;
   flex-wrap: wrap;
-  gap: var(--space-xs);
-  margin-top: var(--space-s);
+  gap: 0;
+  margin-top: var(--space-xs);
 }
 
 .tech-label {
-  display: inline-block;
-  padding: var(--space-xxs) var(--space-xs);
-  border-radius: var(--radius-xs);
-  background-color: var(--color-surface-elevated);
   font-size: var(--text-caption);
-  font-weight: var(--font-weight-medium);
-  color: var(--color-text-primary);
+  color: var(--color-text-secondary);
+}
+
+.tech-label:not(:last-child)::after {
+  content: '\00a0·\00a0';
 }
 
 .case-tags {
@@ -178,7 +199,6 @@
   display: grid;
   grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
   gap: var(--space-l);
-  padding: var(--space-m) var(--space-l);
 }
 
 .case-role_head {
@@ -199,9 +219,7 @@
   }
 }
 
-.case-next_card {
-  padding: var(--space-l);
-}
+
 
 .case-next {
   display: grid;
@@ -247,7 +265,8 @@
  * component recolours by itself and the sidebar keeps the site's look.
  * Composed tokens (interactive, borders, focus) resolve on :root, so they are set here too.
  */
-[data-case-theme='bookclub'] {
+/* :root raises the weight to match the site's :root[data-theme] tokens; this file loads later, so it wins */
+:root[data-case-theme='bookclub'] {
   --color-background: #1c2b29;
   --color-background-alt: #243835;
   --color-surface: #243835;
@@ -272,8 +291,65 @@
 
   --font-family-heading: 'Brygada 1918 Matched', Georgia, serif;
   --font-family-body: 'Nunito Sans Matched', sans-serif;
+  --font-family-accent: 'Nunito Sans Matched', sans-serif;
   --font-weight-bold: 700;
   --case-media-dim: 0.94;
+  /* A second colour for character, from the club's own wine, lifted for the dark green.
+     Gold stays for what you can click; this one is never clickable. */
+  --case-accent: #e8919c;
+  --case-light: rgb(232 145 156 / 0.18);
+}
+
+
+/*
+ * The same theme in the light mode: the club site's own palette (bookclub.narangi.design),
+ * cream paper and wine ink; wine for links, the club's green-blue for decoration.
+ * Every token is set again: the site's light tokens would otherwise win on <html>.
+ */
+:root[data-theme='light'][data-case-theme='bookclub'] {
+  --color-background: #faf7f2;
+  --color-background-alt: #f2ece2;
+  --color-surface: #ffffff;
+  --color-surface-alt: #f4efe7;
+  --color-surface-elevated: #e0d8ce;
+  --color-border: #c7b7a3;
+  --color-border-strong: #a8927b;
+  --color-text-primary: #361217;
+  --color-text-secondary: #8a5560;
+  --color-text-inverse: #faf7f2;
+  --color-text-body: #5e4146;
+  --color-text-meta: var(--color-text-secondary);
+  --color-divider: var(--color-surface-elevated);
+
+  --interactive-default: #852b38;
+  --interactive-hover: #561c24;
+  --interactive-active: #361217;
+  --focus-outline-color: #852b38;
+
+  --case-accent: #296d64;
+  --case-light: rgb(41 109 100 / 0.1);
+  --case-media-dim: 1;
+}
+
+[data-case-theme] :is(
+  .case-eyebrow,
+  .journey_step-n,
+  .case-icon,
+  .stat_value,
+  .case-highlight_value,
+  .then-now thead .then-now_now
+) {
+  color: var(--case-accent);
+}
+
+[data-case-theme] :is(
+  .case-highlight,
+  .problem_stage--framed,
+  .decisions_major > .case-card--framed,
+  .data-model_entity--core,
+  .arch_node--accent
+) {
+  border-color: var(--case-accent);
 }
 
 /*

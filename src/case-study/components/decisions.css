@@ -1,19 +1,34 @@
-.decisions_major {
+/* Both rows on one grid, and every item padded like the framed one: titles and text line up */
+.decisions_major,
+.decisions_minor {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(min(16rem, 100%), 1fr));
-  gap: var(--case-gap);
+  column-gap: var(--case-gap);
+}
+
+.decisions_major {
+  row-gap: var(--case-gap);
 }
 
 .decisions_minor {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(14rem, 100%), 1fr));
-  gap: var(--space-s) var(--space-l);
+  row-gap: var(--space-s);
+}
+
+.decisions_major > .case-card,
+.decisions_minor-item {
+  padding: var(--space-m);
+  border: var(--border-width-s) solid transparent;
+}
+
+.decisions_major > .case-card--framed {
+  border-color: var(--color-border);
 }
 
 .decisions_minor-item {
   display: flex;
   flex-direction: column;
   gap: var(--space-xxs);
+  padding-block: 0;
 }
 
 .decisions_minor-item h4 {

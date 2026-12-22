@@ -17,11 +17,11 @@ export function createStatList(stats: Stat[], className = ''): HTMLElement {
 
 function createLinks(links: CaseHero['links']): HTMLElement {
     const row = el('div', 'case-hero_links')
-    const primary = el('a', 'case-button case-button--primary', `${links.primary.label} ↗`)
+    const primary = el('a', 'cta-button', links.primary.label)
     primary.href = links.primary.url
     row.appendChild(primary)
     if (links.secondary) {
-        const secondary = el('a', 'case-button', `${links.secondary.label} ↗`)
+        const secondary = el('a', 'cta-button', links.secondary.label)
         secondary.href = links.secondary.url
         row.appendChild(secondary)
     }
