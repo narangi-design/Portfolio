@@ -331,6 +331,64 @@
   --case-media-dim: 1;
 }
 
+/*
+ * Rescape AI: its own colours, the site's fonts. Dark: the deep green of its logo,
+ * with the brand's beige for decoration and a warm cream for links. Light: the brand's
+ * cream paper, dark green ink, brown links.
+ */
+:root[data-case-theme='rescape'] {
+  --color-background: #1b211c;
+  --color-background-alt: #222a23;
+  --color-surface: #222a23;
+  --color-surface-alt: #2a332b;
+  --color-surface-elevated: #3a463b;
+  --color-border: #5d6b5c;
+  --color-border-strong: #8c9a8a;
+  --color-text-primary: #f1ece1;
+  --color-text-secondary: #b3ad9f;
+  --color-text-inverse: #1b211c;
+  --color-text-body: #d6d0c2;
+  --color-text-meta: var(--color-text-secondary);
+  --color-divider: var(--color-surface-elevated);
+
+  --interactive-default: #f0c987;
+  --interactive-hover: #f8e0b6;
+  --interactive-active: #c99a4f;
+  --focus-outline-color: #f0c987;
+  --focus-outline: var(--focus-outline-width) solid var(--focus-outline-color);
+  --interactive-focus-outline: var(--focus-outline);
+  --border-default: var(--border-width-m) solid var(--color-border-strong);
+
+  --case-media-dim: 0.94;
+  --case-accent: #cdb19a;
+  --case-light: rgb(205 177 154 / 0.16);
+}
+
+:root[data-theme='light'][data-case-theme='rescape'] {
+  --color-background: #fbf8ec;
+  --color-background-alt: #f3eddc;
+  --color-surface: #ffffff;
+  --color-surface-alt: #f1ead8;
+  --color-surface-elevated: #ddd3bf;
+  --color-border: #b9aa92;
+  --color-border-strong: #8f7f66;
+  --color-text-primary: #1f2a1c;
+  --color-text-secondary: #5f6656;
+  --color-text-inverse: #fbf8ec;
+  --color-text-body: #3a4236;
+  --color-text-meta: var(--color-text-secondary);
+  --color-divider: var(--color-surface-elevated);
+
+  --interactive-default: #7a4b1c;
+  --interactive-hover: #573412;
+  --interactive-active: #3e250c;
+  --focus-outline-color: #7a4b1c;
+
+  --case-accent: #3f5f2c;
+  --case-light: rgb(190 166 145 / 0.35);
+  --case-media-dim: 1;
+}
+
 [data-case-theme] :is(
   .case-eyebrow,
   .journey_step-n,

@@ -4,6 +4,11 @@
   gap: var(--case-gap);
 }
 
+/* No numbers: the intro alone, at a comfortable line length */
+.case-hero--solo {
+  grid-template-columns: minmax(0, 46rem);
+}
+
 @media (max-width: 56rem) {
   .case-hero {
     grid-template-columns: 1fr;

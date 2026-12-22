@@ -47,8 +47,8 @@ export function createCaseHero(hero: CaseHero): HTMLElement {
         intro.appendChild(note)
     }
 
-    const top = el('div', 'case-hero')
-    append(top, intro, createCard('case-card--raised case-hero_stats', createStatList(hero.stats)))
+    const top = el('div', hero.stats?.length ? 'case-hero' : 'case-hero case-hero--solo')
+    append(top, intro, hero.stats?.length ? createCard('case-card--raised case-hero_stats', createStatList(hero.stats)) : null)
 
-    return append(el('div', 'case-group'), top, createFigure(hero.image, 'case-hero_image'))
+    return append(el('div', 'case-group'), top, hero.image ? createFigure(hero.image, 'case-hero_image') : null)
 }

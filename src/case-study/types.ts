@@ -22,8 +22,10 @@ export interface CaseHero {
     lead: string
     links: { primary: CaseLink; secondary?: CaseLink }
     note?: { icon: IconName; text: string }
-    stats: Stat[]
-    image: CaseImage
+    /** Key numbers beside the intro; leave out when there are none worth showing */
+    stats?: Stat[]
+    /** A large screenshot under the intro; optional */
+    image?: CaseImage
 }
 
 export interface CaseRole {
@@ -169,4 +171,52 @@ export interface CaseStudy {
         /** Selector for large first-screen text that is erased and typed again */
         retype?: string
     }
+}
+
+/** One change on a before/after screen: what was wrong, and what replaced it */
+export interface UxChange {
+    before: string
+    after: string
+}
+
+/** A step of a UX case: one screen, before and after, with what changed */
+export interface UxStage {
+    eyebrow: string
+    title: string
+    /** phone: a tall screen beside the list; wide: a desktop screen above it */
+    format: 'phone' | 'wide'
+    before: CaseImage
+    after: CaseImage
+    changes: UxChange[]
+}
+
+export interface UxTextBlock {
+    /** Left out when the section heading already says it */
+    title?: string
+    /** The positive side of the case (what was delivered, the outcome): marked like the After column */
+    accent?: boolean
+    paragraphs: string[]
+    list?: string[]
+    /** Words from the client, shown as a quote after the text */
+    quote?: { text: string; source: string }
+}
+
+/** A design case: what was asked, the screens before and after, the outcome */
+export interface UxCaseStudy {
+    pageTitle: string
+    url: string
+    sections: {
+        overview: CaseSectionMeta
+        scope?: CaseSectionMeta
+        mobile: CaseSectionMeta
+        desktop: CaseSectionMeta
+        result: CaseSectionMeta
+    }
+    hero: CaseHero
+    role: CaseRole
+    scope?: UxTextBlock[]
+    mobile: { intro: string; stages: UxStage[] }
+    desktop: { intro: string; stages: UxStage[] }
+    result: UxTextBlock
+    theme?: CaseStudy['theme']
 }

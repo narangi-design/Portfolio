@@ -153,6 +153,7 @@ export const projects: Project[] = [
     },
     {
         title: 'Rescape AI',
+        caseStudy: '/projects/rescape-ai/',
         site: 'https://rescapeai.com/',
         kind: 'Client',
         role: 'UX improvements',
