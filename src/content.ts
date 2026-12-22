@@ -31,8 +31,10 @@ export interface ProjectImage {
     alt: string
     width: number
     height: number
-    /** Which part stays in view when the card crops it (CSS object-position); top left by default */
+    /** Which part stays in view when the card crops it (CSS object-position); top centre by default */
     focus?: string
+    /** The coloured ground around the preview: a deep tone of the project's own palette for the dark theme, a pale one for the light */
+    ground?: { dark: string; light: string }
 }
 
 export interface Project {
@@ -125,6 +127,7 @@ export const projects: Project[] = [
         stack: ['React', 'FastAPI', 'PostgreSQL', 'Telegram Bot API'],
         image: {
             src: bookClubShot,
+            ground: { dark: '#1f3d38', light: '#cfe0d9' },
             alt: 'Book Club web app: the book the club is reading now, styled as a library card with a date stamp, and a row of recently read books',
             width: 1200,
             height: 845,
@@ -141,6 +144,7 @@ export const projects: Project[] = [
         stack: ['WordPress', 'Hostinger'],
         image: {
             src: showCatsShot,
+            ground: { dark: '#3b3550', light: '#dcd7e6' },
             alt: 'Show Cats home page: four dancers in white feathered costumes around the group\'s logo',
             width: 1200,
             height: 758,
@@ -156,9 +160,11 @@ export const projects: Project[] = [
         stack: ['UX design', 'Figma'],
         image: {
             src: rescapeCover,
+            ground: { dark: '#2f3d33', light: '#e4dccf' },
             alt: 'Rescape AI logo with the title UX Improvement',
             width: 1178,
             height: 657,
+            focus: 'left center',
         },
         placement: 'card',
     },
@@ -171,6 +177,7 @@ export const projects: Project[] = [
         stack: ['Web design', 'Tilda'],
         image: {
             src: medexShot,
+            ground: { dark: '#4a2d3b', light: '#ecd3de' },
             alt: 'Medex League landing page: Skill based competition platform for doctors, with a Join the Contest button',
             width: 1200,
             height: 711,
@@ -187,6 +194,7 @@ export const projects: Project[] = [
         stack: ['TypeScript', 'React', 'Vitest', 'Claude Code'],
         image: {
             src: hueGlueCover,
+            ground: { dark: '#4a3226', light: '#f0dccd' },
             alt: 'Hue Glue Game cover: four colour squares and the line Rearrange the cells, restore the gradient',
             width: 1200,
             height: 630,

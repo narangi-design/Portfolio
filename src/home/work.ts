@@ -5,7 +5,8 @@ import { caseStudyLabel, siteLabel } from '../content'
 import type { ProjectImage, SectionMeta, ShownProject } from '../content'
 import './work.css'
 
-function createImage(image: ProjectImage): HTMLElement {
+/** The screenshot as a window, centred on the project's own colour */
+function createPreview(url: string, image: ProjectImage): HTMLElement {
     const img = el('img', 'project-card_image')
     img.src = image.src
     img.alt = image.alt
@@ -14,7 +15,12 @@ function createImage(image: ProjectImage): HTMLElement {
     img.loading = 'lazy'
     img.decoding = 'async'
     if (image.focus) img.style.objectPosition = image.focus
-    return img
+    const media = append(link(url, 'project-card_media'), img)
+    if (image.ground) {
+        media.style.setProperty('--ground-dark', image.ground.dark)
+        media.style.setProperty('--ground-light', image.ground.light)
+    }
+    return media
 }
 
 /** Skills and technologies, one grey line */
@@ -38,7 +44,7 @@ export function createProjectCard(project: ShownProject): HTMLElement {
 
     let media: HTMLElement | null = null
     if (project.image) {
-        media = append(link(project.url, 'project-card_media'), createImage(project.image))
+        media = createPreview(project.url, project.image)
         media.tabIndex = -1
         media.setAttribute('aria-hidden', 'true')
     }
