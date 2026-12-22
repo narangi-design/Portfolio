@@ -25,25 +25,33 @@
 
 .project-row_title {
   flex: 0 0 11.25rem;
-  font-family: var(--font-family-heading);
+  font-family: var(--font-family-accent);
   font-size: 1.125rem;
-  font-weight: var(--font-weight-semibold);
+  font-weight: 700;
   color: var(--interactive-default);
-  transition: color var(--transition-fast);
+}
+
+/* The row is one link; only its title underlines, like any other link */
+.project-row:hover {
+  text-decoration: none;
 }
 
 .project-row:hover .project-row_title {
-  color: var(--interactive-hover);
+  text-decoration: underline;
+  text-decoration-thickness: 0.125em;
+  text-underline-offset: 0.25em;
 }
 
 .project-row_descr {
   flex: 1 1 15rem;
+  max-width: 40rem;
   font-size: 0.9375rem;
   line-height: 1.55;
   color: var(--color-text-body);
 }
 
 .project-row_stack {
+  margin-left: auto;
   font-size: var(--text-caption);
   line-height: 1.5;
   color: var(--color-text-meta);
@@ -66,6 +74,7 @@
   }
 
   .project-row_stack {
+    margin-left: 0;
     font-size: 0.8125rem;
   }
 }

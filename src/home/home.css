@@ -2,6 +2,36 @@
 
 .home {
   --home-padding-bottom: 6rem;
+  position: relative;
+  background-image: var(--grain);
+}
+
+/*
+ * One soft warm light in the top left corner, behind the name. It stays put while the
+ * page scrolls, like a lamp over the desk. The sidebar lets a little of it through.
+ */
+.home::before {
+  content: '';
+  position: fixed;
+  top: -16rem;
+  left: -24rem;
+  width: 48rem;
+  height: 40rem;
+  background: radial-gradient(closest-side, var(--decor-light), transparent);
+  pointer-events: none;
+  z-index: 0;
+}
+
+.home main {
+  position: relative;
+  z-index: 1;
+}
+
+@media (max-width: 48rem) {
+  /* On phones the light stays at the top of the page, behind the profile */
+  .home::before {
+    position: absolute;
+  }
 }
 
 .home main {
@@ -9,6 +39,13 @@
   flex-direction: column;
   gap: var(--section-space);
   padding: var(--content-padding-top) var(--content-padding-x) var(--home-padding-bottom);
+}
+
+/* Big monitors: the column stops growing and sits in the middle of the space beside the sidebar */
+.home main > * {
+  width: 100%;
+  max-width: 75rem;
+  margin-inline: auto;
 }
 
 @media (max-width: 48rem) {
@@ -21,3 +58,5 @@
     padding: 2.5rem var(--layout-padding) var(--home-padding-bottom);
   }
 }
+
+

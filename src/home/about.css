@@ -7,39 +7,57 @@
   font-family: var(--font-family-heading);
   font-size: 2rem;
   font-weight: var(--font-weight-medium);
-  line-height: 1.3;
-  color: var(--color-text-primary);
+  line-height: 1.35;
+  color: var(--color-text-body);
 }
 
+/* Emphasis in the second colour: yellow text is kept for links */
 .about_accent {
-  color: var(--interactive-default);
+  color: var(--color-decor);
 }
 
+/* Rows, like the offers in Hire me: the skill on the left, what it gives you on the right */
 .skills {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(12.5rem, 100%), 1fr));
-  gap: var(--space-m) 2rem;
+  display: flex;
+  flex-direction: column;
   margin: 0;
   padding: 0;
   list-style: none;
+  border-bottom: var(--border-width-s) solid var(--color-divider);
 }
 
 .skill {
-  display: flex;
-  flex-direction: column;
-  gap: 0.625rem;
-  padding: 1.25rem 1.25rem 0 0;
+  display: grid;
+  grid-template-columns: minmax(0, 18rem) minmax(0, 1fr);
+  gap: var(--space-xxs) 2.5rem;
+  align-items: baseline;
+  padding: 1rem 0;
   border-top: var(--border-width-s) solid var(--color-divider);
 }
 
+@media (max-width: 64rem) {
+  .skill {
+    grid-template-columns: minmax(0, 13rem) minmax(0, 1fr);
+    column-gap: 1.75rem;
+  }
+}
+
+@media (max-width: 48rem) {
+  .skill {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
 .skill_title {
+  font-family: var(--font-family-accent);
   font-size: 1.25rem;
-  font-weight: var(--font-weight-semibold);
+  font-weight: 700;
+  letter-spacing: 0;
   line-height: 1.3;
 }
 
 .skill_benefit {
-  font-size: 0.9375rem;
+  font-size: 1rem;
   line-height: 1.5;
   color: var(--color-text-body);
 }
